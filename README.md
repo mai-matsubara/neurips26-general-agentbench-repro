@@ -134,14 +134,16 @@ Pinned versions:
 | `results/SUMMARY.md`, `spike/REPORT.md` | working notes in Japanese (the first spike, decisions, analysis) |
 | `spike/` | the initial one-task go/no-go spike and the global cost ledger |
 | `space/` | the explainer Space (static HTML) |
-| `submission/` | submission checklist, status and the agent trace |
+| `submission/` | submission checklist and the agent-trace redaction log (the trace itself is a separate Hub dataset) |
+| `REDACTIONS.md` | every replacement made before publishing |
 
 Absolute local paths in the logs were replaced with `<REPO>` / `<HOME>` / `<USER>`
-(`scripts/redact_paths.py`). Nothing else in the logs was changed.
+(`scripts/redact_paths.py`). Nothing else in the logs was changed; see [`REDACTIONS.md`](REDACTIONS.md).
 
 ## Explainer
 
-The page this Space opens (`space/index.html`) is the explainer entry. It has one toggle,
+This Space is both the reproduction and the explainer entry (Best explainer). The page it opens,
+`space/index.html`, is the one-screen explainer. It has one toggle,
 "only the tools it needs" vs "+100 distractor tools", and switching it changes the success
 bars (paper vs ours, with denominators) and a side-by-side run of the same task, with the first
 divergent step highlighted.

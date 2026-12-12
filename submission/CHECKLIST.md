@@ -1,60 +1,63 @@
 # Submission checklist (NeurIPS 2026 × HF ML Intern Repro Hackathon)
 
-Source: the organisation page https://huggingface.co/Neurips-2026-MLIntern-Repro (read 2026-12-11).
-The page `ysharma/neurips26-repro-submit` could not be read: it returns HTTP 401, and the built-in
-browser is not allowed to open huggingface.co. The org page also says it was **an old test form
-that did not record submissions**. The only real form is the Space
-`Neurips-2026-MLIntern-Repro/neurips26-submission-form` (also an MCP server at
-`https://neurips-2026-mlintern-repro-neurips26-submission-form.hf.space/gradio_api/mcp/`).
-So the "Generate starter kit" output and the "Load" checker could not be inspected. The per-claim
-folder layout and the exact `neurips26-repro/v1` fields are **unknown**.
+The form is the Space `Neurips-2026-MLIntern-Repro/neurips26-submission-form`. The old
+`ysharma/neurips26-repro-submit` was a test form that did not record submissions.
+This list follows the form's own `checks.py` and `app.py` (read 2026-12-11).
 
 Deadline: **Dec 13, 23:59 AoE**. Judges look at the Space as it was at the last submission.
 
-Legend: ✅ met · ❌ not met · ❓ unknown · ⏳ ready locally, needs publishing (user's approval)
+**Layout:** ONE public static Space that is both the reproduction and the explainer. Its root
+`README.md` has the front matter (`sdk: static`, `app_file: space/index.html`), the results table,
+the verdict, how to reproduce, and the empty author-written explainer section. The same tree is
+mirrored to GitHub.
 
-## Required: one public Space per paper, containing
+Legend: ✅ passes (checked locally) · ⏳ ready, needs publishing · ❌ not done · ❓ cannot check locally
 
-| Item | Status | Where / note |
+## Hard checks (FAIL blocks the submission)
+
+| Check (`checks.py`) | Status | Evidence |
 |---|---|---|
-| Code: one script that runs the experiment end to end | ✅ | `run.sh` (`replay` offline, default; `full` re-runs everything with `HF_TOKEN`) + `scripts/setup.sh` |
-| Environment: exact versions | ✅ | `uv.lock` (verified: `uv sync --frozen --dry-run` = "no changes" against the env that was used), `pyproject.toml`, `requirements.lock.txt` |
-| Results: paper's number and ours | ✅ | `results.json`, `README.md`, `results/tables.md` |
-| Logs: full output of every run, including failed runs | ✅ | `results/logs/` (console), `results/raw/` + `results/tau2_data_overlay/simulations/` (every episode, failures included), `spike/runs/` |
-| Verdict with a short reason | ✅ | verified, in `README.md`, `results.json`, `submission.yaml` |
-| Agent trace saved to a Hub dataset | ⏳ | scrubbed copy in `submission/agent_trace/` (not in git). Must be uploaded to a public dataset. |
-| Everything public on the Hub (code, env, results, logs, trace) | ⏳ | nothing published yet |
-| The Space is public | ⏳ | front matter is ready: root `README.md` (`sdk: static`, `app_file: space/index.html`) |
+| Space exists and is public | ⏳ | not created yet |
+| `README.md` exists | ✅ | root `README.md` |
+| Code: a code file other than `app.py`, preferably named `run*`/`reproduce*`/`eval*` | ✅ | `run.sh`, `results/run_main.sh`, `scripts/*.py` |
+| Environment: `uv.lock` / `pyproject.toml` / pinned `requirements.txt` / Dockerfile | ✅ | `uv.lock` (a lock file, so PASS), `pyproject.toml`, `requirements.lock.txt` |
+| Results: a markdown table in `README.md` with a separator row (a file alone is only a WARN) | ✅ | the "Results" table in the README (paper vs ours), plus `results.json` |
+| Logs: `.log`/`.out`/`.err` files or a `logs/` folder, in the Space or in a dataset linked from the README | ✅ | `results/logs/*.log` (every run, failed episodes included), `spike/runs/*/run.log` |
+| Secrets: regexes for HF, OpenAI, Anthropic, GitHub, AWS, Google, W&B, private keys | ✅ | the form's regexes run over **all 457** committed files: 0 matches. The form itself scans at most 400 files / 12 MB. No vendor fixtures with fake `hf_…` strings are copied (vendor code is cloned by `scripts/setup.sh`, not committed). |
+| arXiv ID is on the claim list | ❓ | `2602.18998`; cannot check offline. Assumed from the planning session. |
+| Verdict chosen, and "In your own words, explain the main takeaway" ≥ 20 characters | ❌ | **the author must write it** (agent-written answers are disqualified) |
+| Agent trace: a public Hub dataset link | ⏳ | files ready in `submission/agent_trace/` (with a dataset card `README.md`) |
 
-## Required to compete for any award
+## Advice (WARN only)
 
-| Item | Status | Note |
+| Check | Status | Note |
 |---|---|---|
-| At least one build entry | ⏳ | Explainer: `space/index.html` (draft) |
-| Explainer: public, interactive, single page, Gradio or static, about one screen | ⏳ | static HTML, one toggle. About one screen at 1280×860: the bug note is partly below the fold. Example chips are a second, minor control (remove them to be strict). Dark mode is written but **not visually checked** (the preview renders light only). |
-| Explainer README: a section written by the author (why this concept, what was confusing, how the Space explains it) | ❌ | empty heading with `<!-- WRITTEN BY THE AUTHOR -->` in both `README.md` and `space/README.md`. **The user must write it.** |
-| Submission form | ❌ | only through the new form. Not submitted (out of scope here). |
-| Main takeaway in your own words (agent-written answers are disqualified) | ❌ | **the user must write it** |
-| Agent used, Modal yes/no, trace link, entry links | ❌ | Claude Code (Claude Opus 5.5); Modal: no; the links exist only after publishing |
+| Verdict also stated in the README, matching the form | ✅ | README: "**Verdict: verified.**" Choose **verified** in the form. |
+| Personal data: e-mails and `/Users/<name>/` paths | ✅ for paths; ⚠ e-mails | 0 home-folder paths. 13 fictional customer e-mails remain in `results/` (tau2's simulated users, e.g. `sophia.silva@email.com`). Kept on purpose so episodes still re-score; explained in `REDACTIONS.md`. The form will WARN on them. |
+| Results file: `results.json` (`claim_id`, `reported`, `measured`, `tolerance`, `entrypoint`, `hardware`, `runtime_min`) or `submission.yaml` with `schema: neurips26-repro/...` and `claims` | ✅ | both present. `results.json` has the flat shape plus `reported_baseline` / `measured_baseline` (B) next to `reported` / `measured` (G). `submission.yaml` has `schema: neurips26-repro/v1` + `claims`. |
+| Exact environment (lock file or Dockerfile) | ✅ | `uv.lock`, checked with `uv sync --frozen --dry-run`: no changes against the env that was used |
+| Raw trace `.jsonl` with tool calls, dataset tagged `format:agent-traces` | ⏳ | raw Claude Code `.jsonl` (detected as "Claude Code", has `tool_use`); the card has the tag. Re-export just before upload (the session is still running). |
+| Commit authors (the form records them) | ⚠ | local commits use the author's personal e-mail. Change it before pushing (see STATUS). |
 
-## Strongly recommended (the form shows these as advice)
+## Form fields
 
-| Item | Status | Note |
+| Field | Value |
+|---|---|
+| Main Reproduction Space | the new Space URL (after publishing) |
+| arXiv ID | `2602.18998` |
+| Verdict | verified |
+| Takeaway in your own words (20–2000 characters) | **author writes it** |
+| Agent | Claude Code |
+| Team | Solo |
+| Ran on Modal | no |
+| Agent trace | the trace dataset URL (after publishing) |
+| Award category | Best explainer. Entry link = the same Space. |
+| Notes | optional; draft in `submission/STATUS.md` (local only) |
+| Agreement (everything incl. trace may be published, personal data removed) | the author ticks it after reviewing the trace |
+
+## Explainer entry
+
+| Requirement | Status | Note |
 |---|---|---|
-| `results.json` next to the README (`claim_id`, `reported`, `measured`, `tolerance`, `entrypoint`, `hardware`, `runtime_min`) | ✅ | all fields present, plus baseline/drop/scope/cost |
-| `submission.yaml` with `schema: neurips26-repro/v1` | ❓ | written, but the field list is a guess (schema not readable) |
-| Lockfile (`uv.lock`) or Dockerfile | ✅ | `uv.lock` |
-| One entry point named in the README and in `results.json` | ✅ | `run.sh` |
-| Raw agent trace in the Session Traces Format, dataset tagged `format:agent-traces` | ⏳ | Claude Code `.jsonl` is rendered natively, so no conversion is needed. Tag the dataset when uploading. |
-| Per-claim folders (starter kit) | ❓ | starter kit not readable. One claim only; files are at the repository root. |
-
-## Rules
-
-| Rule | Status | Note |
-|---|---|---|
-| Paper is on the claim list, ≤ 5 papers per person | ❓ | assumed from the planning session; not re-checked here |
-| Be honest about scale | ✅ | README "Scope and differences": 20/50 tasks, 245/301 tools, HF router, 1 run for the fixed conditions |
-| Remove PII, tokens and keys (the form flags keys, tokens, e-mails, home folders) | ✅ (local) | logs: absolute paths replaced (`scripts/redact_paths.py --check` = 0). Token scan: 0 hits. Trace: see `submission/agent_trace/REDACTIONS.md`. Re-check after the final trace export. |
-| Falsified claims need a script and a problem type | n/a | verdict is verified. The schema bug has a no-API repro anyway (`results/falsification.md`). |
-| Changes after the deadline do not count | — | submit before Dec 13 23:59 AoE |
-| Judges may re-run the code | ✅ | `./run.sh replay` runs offline in ~1.5 min after setup. `full` needs ~$7 of credit. |
+| Public, interactive, single page, static HTML, about one screen | ⏳ | `space/index.html`, one toggle. At 1280×860 the bug note is slightly below the fold. Example chips are a second, minor control. Dark mode not checked visually. |
+| README section written by the author (why this concept / what was confusing / how the Space explains it) | ❌ | empty heading with `<!-- WRITTEN BY THE AUTHOR -->` in `README.md` |

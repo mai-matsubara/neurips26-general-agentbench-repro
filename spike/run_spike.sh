@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Spike: one tau2 retail task under Baseline (distraction 0) and General.
 # Usage: bash spike/run_spike.sh <baseline|general100|generalall>
-# Run from the repo root (/Users/.../neurlps-hf-2026). Never echoes secrets.
+# Run from the repo root (the repository root). Never echoes secrets.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 COND="${1:?condition}"
