@@ -1,0 +1,548 @@
+{
+ "tree": "results/patched_tree/General-AgentBench/general_agent",
+ "framework": {
+  "retail_exchange_delivered_order_items": {
+   "properties": {
+    "order_id": {
+     "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id.",
+     "title": "Order Id",
+     "type": "string"
+    },
+    "item_ids": {
+     "description": "The item ids to be exchanged, each such as '1008292230'. There could be duplicate items in the list.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Item Ids",
+     "type": "array"
+    },
+    "new_item_ids": {
+     "description": "The item ids to be exchanged for, each such as '1008292230'.\nThere could be duplicate items in the list. Each new item id should match the item id\nin the same position and be of the same product.",
+     "items": {
+      "type": "string"
+     },
+     "title": "New Item Ids",
+     "type": "array"
+    },
+    "payment_method_id": {
+     "description": "The payment method id to pay or receive refund for the item price difference,\nsuch as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up\nfrom the user or order details.",
+     "title": "Payment Method Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "order_id",
+    "item_ids",
+    "new_item_ids",
+    "payment_method_id"
+   ],
+   "title": "retail_exchange_delivered_order_itemsArguments",
+   "type": "object"
+  },
+  "retail_return_delivered_order_items": {
+   "properties": {
+    "order_id": {
+     "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id.",
+     "title": "Order Id",
+     "type": "string"
+    },
+    "item_ids": {
+     "description": "The item ids to be returned, each such as '1008292230'. There could be duplicate items in the list.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Item Ids",
+     "type": "array"
+    },
+    "payment_method_id": {
+     "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'.\nThese can be looked up from the user or order details.",
+     "title": "Payment Method Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "order_id",
+    "item_ids",
+    "payment_method_id"
+   ],
+   "title": "retail_return_delivered_order_itemsArguments",
+   "type": "object"
+  },
+  "airline_book_reservation": {
+   "properties": {
+    "user_id": {
+     "description": "The ID of the user to book the reservation such as 'sara_doe_496'`.",
+     "title": "User Id",
+     "type": "string"
+    },
+    "origin": {
+     "description": "The IATA code for the origin city such as 'SFO'.",
+     "title": "Origin",
+     "type": "string"
+    },
+    "destination": {
+     "description": "The IATA code for the destination city such as 'JFK'.",
+     "title": "Destination",
+     "type": "string"
+    },
+    "flight_type": {
+     "description": "The type of flight such as 'one_way' or 'round_trip'.",
+     "enum": [
+      "round_trip",
+      "one_way"
+     ],
+     "title": "Flight Type",
+     "type": "string"
+    },
+    "cabin": {
+     "description": "The cabin class such as 'basic_economy', 'economy', or 'business'.",
+     "enum": [
+      "business",
+      "economy",
+      "basic_economy"
+     ],
+     "title": "Cabin",
+     "type": "string"
+    },
+    "flights": {
+     "description": "An array of objects containing details about each piece of flight.",
+     "items": {
+      "anyOf": [
+       {
+        "properties": {
+         "flight_number": {
+          "description": "Flight number, such as 'HAT001'.",
+          "title": "Flight Number",
+          "type": "string"
+         },
+         "date": {
+          "description": "The date for the flight in the format 'YYYY-MM-DD', such as '2024-05-01'.",
+          "title": "Date",
+          "type": "string"
+         }
+        },
+        "required": [
+         "flight_number",
+         "date"
+        ],
+        "title": "FlightInfo",
+        "type": "object"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ]
+     },
+     "title": "Flights",
+     "type": "array"
+    },
+    "passengers": {
+     "description": "An array of objects containing details about each passenger.",
+     "items": {
+      "anyOf": [
+       {
+        "properties": {
+         "first_name": {
+          "description": "Passenger's first name",
+          "title": "First Name",
+          "type": "string"
+         },
+         "last_name": {
+          "description": "Passenger's last name",
+          "title": "Last Name",
+          "type": "string"
+         },
+         "dob": {
+          "description": "Date of birth in YYYY-MM-DD format",
+          "title": "Dob",
+          "type": "string"
+         }
+        },
+        "required": [
+         "first_name",
+         "last_name",
+         "dob"
+        ],
+        "title": "Passenger",
+        "type": "object"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ]
+     },
+     "title": "Passengers",
+     "type": "array"
+    },
+    "payment_methods": {
+     "description": "An array of objects containing details about each payment method.",
+     "items": {
+      "anyOf": [
+       {
+        "properties": {
+         "payment_id": {
+          "description": "Unique identifier for the payment",
+          "title": "Payment Id",
+          "type": "string"
+         },
+         "amount": {
+          "description": "Payment amount in dollars",
+          "title": "Amount",
+          "type": "integer"
+         }
+        },
+        "required": [
+         "payment_id",
+         "amount"
+        ],
+        "title": "Payment",
+        "type": "object"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ]
+     },
+     "title": "Payment Methods",
+     "type": "array"
+    },
+    "total_baggages": {
+     "description": "The total number of baggage items to book the reservation.",
+     "title": "Total Baggages",
+     "type": "integer"
+    },
+    "nonfree_baggages": {
+     "description": "The number of non-free baggage items to book the reservation.",
+     "title": "Nonfree Baggages",
+     "type": "integer"
+    },
+    "insurance": {
+     "description": "Whether the reservation has insurance.",
+     "enum": [
+      "yes",
+      "no"
+     ],
+     "title": "Insurance",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user_id",
+    "origin",
+    "destination",
+    "flight_type",
+    "cabin",
+    "flights",
+    "passengers",
+    "payment_methods",
+    "total_baggages",
+    "nonfree_baggages",
+    "insurance"
+   ],
+   "title": "airline_book_reservationArguments",
+   "type": "object"
+  }
+ },
+ "native": {
+  "retail_exchange_delivered_order_items": {
+   "properties": {
+    "order_id": {
+     "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id.",
+     "title": "Order Id",
+     "type": "string"
+    },
+    "item_ids": {
+     "description": "The item ids to be exchanged, each such as '1008292230'. There could be duplicate items in the list.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Item Ids",
+     "type": "array"
+    },
+    "new_item_ids": {
+     "description": "The item ids to be exchanged for, each such as '1008292230'.\nThere could be duplicate items in the list. Each new item id should match the item id\nin the same position and be of the same product.",
+     "items": {
+      "type": "string"
+     },
+     "title": "New Item Ids",
+     "type": "array"
+    },
+    "payment_method_id": {
+     "description": "The payment method id to pay or receive refund for the item price difference,\nsuch as 'gift_card_0000000' or 'credit_card_0000000'. These can be looked up\nfrom the user or order details.",
+     "title": "Payment Method Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "order_id",
+    "item_ids",
+    "new_item_ids",
+    "payment_method_id"
+   ],
+   "title": "parameters",
+   "type": "object"
+  },
+  "retail_return_delivered_order_items": {
+   "properties": {
+    "order_id": {
+     "description": "The order id, such as '#W0000000'. Be careful there is a '#' symbol at the beginning of the order id.",
+     "title": "Order Id",
+     "type": "string"
+    },
+    "item_ids": {
+     "description": "The item ids to be returned, each such as '1008292230'. There could be duplicate items in the list.",
+     "items": {
+      "type": "string"
+     },
+     "title": "Item Ids",
+     "type": "array"
+    },
+    "payment_method_id": {
+     "description": "The payment method id to pay or receive refund for the item price difference, such as 'gift_card_0000000' or 'credit_card_0000000'.\nThese can be looked up from the user or order details.",
+     "title": "Payment Method Id",
+     "type": "string"
+    }
+   },
+   "required": [
+    "order_id",
+    "item_ids",
+    "payment_method_id"
+   ],
+   "title": "parameters",
+   "type": "object"
+  },
+  "airline_book_reservation": {
+   "$defs": {
+    "FlightInfo": {
+     "properties": {
+      "flight_number": {
+       "description": "Flight number, such as 'HAT001'.",
+       "title": "Flight Number",
+       "type": "string"
+      },
+      "date": {
+       "description": "The date for the flight in the format 'YYYY-MM-DD', such as '2024-05-01'.",
+       "title": "Date",
+       "type": "string"
+      }
+     },
+     "required": [
+      "flight_number",
+      "date"
+     ],
+     "title": "FlightInfo",
+     "type": "object"
+    },
+    "Passenger": {
+     "properties": {
+      "first_name": {
+       "description": "Passenger's first name",
+       "title": "First Name",
+       "type": "string"
+      },
+      "last_name": {
+       "description": "Passenger's last name",
+       "title": "Last Name",
+       "type": "string"
+      },
+      "dob": {
+       "description": "Date of birth in YYYY-MM-DD format",
+       "title": "Dob",
+       "type": "string"
+      }
+     },
+     "required": [
+      "first_name",
+      "last_name",
+      "dob"
+     ],
+     "title": "Passenger",
+     "type": "object"
+    },
+    "Payment": {
+     "properties": {
+      "payment_id": {
+       "description": "Unique identifier for the payment",
+       "title": "Payment Id",
+       "type": "string"
+      },
+      "amount": {
+       "description": "Payment amount in dollars",
+       "title": "Amount",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "payment_id",
+      "amount"
+     ],
+     "title": "Payment",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "user_id": {
+     "description": "The ID of the user to book the reservation such as 'sara_doe_496'`.",
+     "title": "User Id",
+     "type": "string"
+    },
+    "origin": {
+     "description": "The IATA code for the origin city such as 'SFO'.",
+     "title": "Origin",
+     "type": "string"
+    },
+    "destination": {
+     "description": "The IATA code for the destination city such as 'JFK'.",
+     "title": "Destination",
+     "type": "string"
+    },
+    "flight_type": {
+     "description": "The type of flight such as 'one_way' or 'round_trip'.",
+     "enum": [
+      "round_trip",
+      "one_way"
+     ],
+     "title": "Flight Type",
+     "type": "string"
+    },
+    "cabin": {
+     "description": "The cabin class such as 'basic_economy', 'economy', or 'business'.",
+     "enum": [
+      "business",
+      "economy",
+      "basic_economy"
+     ],
+     "title": "Cabin",
+     "type": "string"
+    },
+    "flights": {
+     "description": "An array of objects containing details about each piece of flight.",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/FlightInfo"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ]
+     },
+     "title": "Flights",
+     "type": "array"
+    },
+    "passengers": {
+     "description": "An array of objects containing details about each passenger.",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Passenger"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ]
+     },
+     "title": "Passengers",
+     "type": "array"
+    },
+    "payment_methods": {
+     "description": "An array of objects containing details about each payment method.",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/Payment"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ]
+     },
+     "title": "Payment Methods",
+     "type": "array"
+    },
+    "total_baggages": {
+     "description": "The total number of baggage items to book the reservation.",
+     "title": "Total Baggages",
+     "type": "integer"
+    },
+    "nonfree_baggages": {
+     "description": "The number of non-free baggage items to book the reservation.",
+     "title": "Nonfree Baggages",
+     "type": "integer"
+    },
+    "insurance": {
+     "description": "Whether the reservation has insurance.",
+     "enum": [
+      "yes",
+      "no"
+     ],
+     "title": "Insurance",
+     "type": "string"
+    }
+   },
+   "required": [
+    "user_id",
+    "origin",
+    "destination",
+    "flight_type",
+    "cabin",
+    "flights",
+    "passengers",
+    "payment_methods",
+    "total_baggages",
+    "nonfree_baggages",
+    "insurance"
+   ],
+   "title": "parameters",
+   "type": "object"
+  }
+ },
+ "check": {
+  "retail_exchange_delivered_order_items.item_ids": {
+   "framework_items_type, has_description": [
+    "string",
+    true
+   ],
+   "native_items_type, has_description": [
+    "string",
+    true
+   ]
+  },
+  "retail_exchange_delivered_order_items.new_item_ids": {
+   "framework_items_type, has_description": [
+    "string",
+    true
+   ],
+   "native_items_type, has_description": [
+    "string",
+    true
+   ]
+  },
+  "retail_return_delivered_order_items.item_ids": {
+   "framework_items_type, has_description": [
+    "string",
+    true
+   ],
+   "native_items_type, has_description": [
+    "string",
+    true
+   ]
+  },
+  "airline_book_reservation.passengers": {
+   "framework_items_type, has_description": [
+    null,
+    true
+   ],
+   "native_items_type, has_description": [
+    null,
+    true
+   ]
+  }
+ }
+}

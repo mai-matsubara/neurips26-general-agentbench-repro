@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does a bigger toolbox make an agent worse? · General AgentBench reproduction</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1d2230; --muted: #5d6475; --line: #e4e2dc;
+    --a: #2f6fdb; --a-soft: #e5eefc; --b: #d9662b; --b-soft: #fcebe1;
+    --ok: #1f8a4c; --bad: #c2410c; --hl: #fff3bf; --hl-line: #e0b400; --note: #f4f1ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161c; --panel: #1c1f27; --ink: #e8e9ee; --muted: #a0a6b5; --line: #2e323d;
+      --a: #6f9cf0; --a-soft: #1f2b44; --b: #f08a52; --b-soft: #3a2519;
+      --ok: #4cc27f; --bad: #f2884f; --hl: #3a3215; --hl-line: #c9a227; --note: #1a1d24;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 18px 20px 14px; }
+  h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+           background: var(--ok); color: #fff; vertical-align: 3px; margin-left: 6px; letter-spacing: .04em; }
+  .toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; padding: 3px;
+            background: var(--panel); margin: 0 0 12px; }
+  .toggle button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600;
+                   padding: 7px 14px; border-radius: 7px; cursor: pointer; }
+  .toggle button[aria-pressed="true"].a { background: var(--a); color: #fff; }
+  .toggle button[aria-pressed="true"].b { background: var(--b); color: #fff; }
+  .toggle button:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 14px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .bar-row { margin: 0 0 14px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-label b { font-size: 18px; }
+  .track { position: relative; height: 22px; background: var(--note); border-radius: 6px; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; transition: width .45s ease, background .3s; }
+  .ghost { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--muted); transition: left .45s ease; }
+  .whisk { position: absolute; top: 10px; height: 2px; background: var(--ink); opacity: .55; transition: left .45s, width .45s; }
+  .den { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .explain { font-size: 13.5px; margin: 6px 0 0; }
+  .traj-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 6px; }
+  .chips button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: transparent; color: var(--muted);
+                  border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+  .chips button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+  .req { font-size: 13px; color: var(--muted); margin: 4px 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
+  th { text-align: left; font-size: 12px; padding: 4px 8px; border-bottom: 1px solid var(--line); transition: opacity .3s; }
+  th.a { color: var(--a); } th.b { color: var(--b); }
+  td { vertical-align: top; padding: 3px 8px; border-bottom: 1px solid var(--line); transition: opacity .3s; }
+  td.n { width: 26px; color: var(--muted); padding-right: 0; }
+  .tool { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
+  .tool, .args, .out { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .args { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: 12px; }
+  .out { font-size: 12px; }
+  .err { color: var(--bad); }
+  .dis { font-size: 11px; background: var(--b-soft); color: var(--b); border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+  tr.div td { background: var(--hl); }
+  tr.div td.n { box-shadow: inset 3px 0 0 var(--hl-line); }
+  .divtag { font-size: 11px; font-weight: 700; color: var(--ink); background: var(--hl-line); border-radius: 4px; padding: 0 5px; }
+  .dim { opacity: .38; }
+  .result { font-weight: 700; font-size: 13px; }
+  .ok { color: var(--ok); } .no { color: var(--bad); }
+  .note { font-size: 13px; margin: 8px 0 0; }
+  .bug { margin-top: 14px; background: var(--note); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+  .bug b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  footer { margin-top: 10px; font-size: 12.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { color: var(--a); }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Does a bigger toolbox make an agent worse? <span class="badge">VERIFIED</span></h1>
+  <p class="sub">General AgentBench (<a href="https://arxiv.org/abs/2602.18998">arXiv 2602.18998</a>), Table 2: GPT-OSS-120B solves
+    <b>63%</b> of Tau2-Bench customer-service tasks when it sees only that domain's tools, but only <b>26%</b> when
+    the same tasks are mixed into a shared pool with 100 unrelated tools. We re-ran it on 20 of the 50 tasks, 3 runs each.</p>
+
+  <div class="toggle" role="group" aria-label="Tool setting">
+    <button class="a" aria-pressed="true" data-mode="needs_only">Only the tools it needs</button>
+    <button class="b" aria-pressed="false" data-mode="plus_100">+100 distractor tools</button>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-live="polite">
+      <h2>Tasks solved</h2>
+      <div class="bar-row">
+        <div class="bar-label"><span>Paper</span><b id="p-val"></b></div>
+        <div class="track"><div class="fill" id="p-fill"></div><div class="whisk" id="p-wh"></div><div class="ghost" id="p-ghost"></div></div>
+        <div class="den" id="p-den"></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>Our reproduction</span><b id="o-val"></b></div>
+        <div class="track"><div class="fill" id="o-fill"></div><div class="whisk" id="o-wh"></div><div class="ghost" id="o-ghost"></div></div>
+        <div class="den" id="o-den"></div>
+      </div>
+      <p class="den">Bar ends show ±1 std over 3 runs. The dashed line marks the other setting.</p>
+      <p class="explain" id="explain"></p>
+    </section>
+
+    <section class="card">
+      <div class="traj-head">
+        <h2>Same task, side by side</h2>
+        <div class="chips" id="chips" role="group" aria-label="Example task"></div>
+      </div>
+      <p class="req" id="req"></p>
+      <table>
+        <thead><tr><th class="n">#</th><th class="a" id="th-a">Only the tools it needs</th><th class="b" id="th-b">+100 distractor tools</th></tr></thead>
+        <tbody id="steps"></tbody>
+        <tfoot><tr><td class="n"></td><td id="res-a"></td><td id="res-b"></td></tr></tfoot>
+      </table>
+      <p class="note" id="note"></p>
+    </section>
+  </div>
+
+  <div class="bug">
+    <b>Side finding · implementation bug</b><br>
+    The framework rebuilds every tau2 tool schema and loses array item types and descriptions, so it tells the model that
+    <code>item_ids</code> is a list of <i>objects</i>. GPT-OSS then sends <code>[{"item_id": "…"}]</code> in about 98% of
+    exchange and return calls, and they all fail. Fixing the schema brings these errors to 0%, but the drop remains:
+    on seed 300 (n = 20 tasks, 1 run, so wide error bars) native 50% → fixed General 20%. The bug is real, but it is not why the
+    paper's numbers fall.
+  </div>
+
+  <footer>
+    <span>Scope: 20/50 tasks · 245 of 301 tools · model served by HF Inference Providers · $6.83 of API credit</span>
+    <a id="l-repo" href="#">Code &amp; results</a><a id="l-logs" href="#">Logs</a><a id="l-trace" href="#">Agent trace</a>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.DATA;
+  let mode = "needs_only", ex = 0;
+  const $ = (id) => document.getElementById(id);
+  const other = (m) => (m === "needs_only" ? "plus_100" : "needs_only");
+  const color = (m) => (m === "needs_only" ? "var(--a)" : "var(--b)");
+
+  function bar(prefix, val, std, otherVal) {
+    $(prefix + "-fill").style.width = val + "%";
+    $(prefix + "-fill").style.background = color(mode);
+    $(prefix + "-wh").style.left = Math.max(0, val - std) + "%";
+    $(prefix + "-wh").style.width = (2 * std) + "%";
+    $(prefix + "-ghost").style.left = otherVal + "%";
+    $(prefix + "-val").textContent = val.toFixed(1) + "%";
+  }
+
+  function renderBars() {
+    const s = D.success[mode], o = D.success[other(mode)];
+    bar("p", s.paper.pct, s.paper.std, o.paper.pct);
+    bar("o", s.ours.all.pct, s.ours.std, o.ours.all.pct);
+    $("p-den").textContent = `50 tasks × 3 runs · ±${s.paper.std}`;
+    $("o-den").textContent = `${s.ours.all.k} / ${s.ours.all.n} episodes (20 tasks × 3 runs) · ` +
+      `retail ${s.ours.retail.k}/${s.ours.retail.n}, airline ${s.ours.airline.k}/${s.ours.airline.n}, telecom ${s.ours.telecom.k}/${s.ours.telecom.n}`;
+    $("explain").innerHTML = mode === "needs_only"
+      ? "The agent only sees the tools of one customer-service domain (the paper's <b>Baseline</b>, run in tau2's own harness)."
+      : "The same tasks, but run inside the unified framework with 100 extra tools from unrelated servers (search, maps, finance…) mixed in. Success falls by about 37 points, in the paper and in our runs.";
+  }
+
+  function cell(st) {
+    if (!st) return "";
+    const err = /^error|not found|invalid/i.test(st.outcome);
+    return `<div><span class="tool">${esc(st.tool)}</span>${st.distractor ? '<span class="dis">distractor</span>' : ""}</div>` +
+           `<div class="args" title="${esc(st.args)}">${esc(st.args)}</div>` +
+           `<div class="out ${err ? "err" : ""}" title="${esc(st.outcome)}">→ ${esc(st.outcome || "…")}</div>`;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  function res(side) {
+    const okk = side.reward >= 1;
+    return `<span class="result ${okk ? "ok" : "no"}">${okk ? "✓ solved" : "✗ failed"}</span> ` +
+           `<span class="den">${side.n_tool_calls} tool calls in total</span>`;
+  }
+
+  function renderTraj() {
+    const t = D.trajectories[ex], A = t.needs_only, B = t.plus_100;
+    $("req").textContent = `${t.domain} task ${t.task_id}, run seed ${t.seed}. Customer: “${t.request}”`;
+    $("req").title = t.request;
+    const n = Math.max(A.steps.length, B.steps.length);
+    let rows = "";
+    for (let i = 0; i < n; i++) {
+      const d = i === t.first_divergence_step;
+      rows += `<tr class="${d ? "div" : ""}"><td class="n">${d ? '<span class="divtag" title="first step where the two runs differ">≠</span>' : i + 1}</td>` +
+              `<td data-col="needs_only">${cell(A.steps[i])}</td><td data-col="plus_100">${cell(B.steps[i])}</td></tr>`;
+    }
+    $("steps").innerHTML = rows;
+    $("res-a").innerHTML = res(A); $("res-b").innerHTML = res(B);
+    $("res-a").dataset.col = "needs_only"; $("res-b").dataset.col = "plus_100";
+    $("note").innerHTML = (t.first_divergence_step !== null ? `<span class="divtag">≠</span> marks the first step where the runs differ. ` : "") + esc(t.note);
+    dim();
+  }
+  function dim() {
+    document.querySelectorAll("[data-col]").forEach((el) => el.classList.toggle("dim", el.dataset.col !== mode));
+    $("th-a").classList.toggle("dim", mode !== "needs_only");
+    $("th-b").classList.toggle("dim", mode !== "plus_100");
+  }
+
+  document.querySelectorAll(".toggle button").forEach((b) => b.addEventListener("click", () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll(".toggle button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderBars(); dim();
+  }));
+  $("chips").innerHTML = D.trajectories.map((t, i) =>
+    `<button aria-pressed="${i === 0}" data-i="${i}">${t.key}${t.bug_example ? " (bug)" : ""}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    ex = +b.dataset.i;
+    $("chips").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderTraj();
+  }));
+  $("l-repo").href = D.links.repo; $("l-logs").href = D.links.logs; $("l-trace").href = D.links.trace_dataset;
+  renderBars(); renderTraj();
+})();
+</script>
+</body>
+</html>

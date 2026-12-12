@@ -1,0 +1,767 @@
+{
+  "benchmark": "tau2",
+  "domain": "telecom",
+  "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+  "trace": {
+    "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_disabled_on[PERSONA:None]",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful AI agent that can solve a wide variety of problems, including searching the web for information, writing and running code, performing calculations and logical reasoning, and interacting with external services. You can choose to use tools when helpful, or solve problems through your own reasoning.\n\n## Tool Selection\n- CAREFULLY read tool names and descriptions before selecting\n- Choose tools that are DIRECTLY relevant to the current task\n- AVOID REDUNDANT CALLS: Don't repeat successful tools unless specifically needed\n- If no tools are needed, solve the problem through reasoning alone\n\n## Execution Strategy\n- Analyze the task to understand what information or actions are needed\n- Decide whether to use tools, reason independently, or combine both approaches\n- If using tools, identify which are most relevant based on their names and descriptions\n- BUILD ON PREVIOUS RESULTS: Use information from previous tool calls\n- If a tool returns an error, try an alternative approach or tool\n\n## Response Guidelines\n- Follow any policies (<policy>) or constraints provided in the task\n- When you have gathered sufficient information, provide a clear final answer\n- If a task cannot be completed with available tools, try solving it through reasoning\n- Do not guess or make up information - only use data from tool results or verified reasoning\n\n\n## Policy\n\n<main_policy>\n\n</main_policy>\n<tech_support_policy>\n\n</tech_support_policy>"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi! How can I help you today?"
+      },
+      {
+        "role": "user",
+        "content": "Hi, I\u2019m John Smith (555\u2011123\u20112002). I\u2019m currently in France and my mobile data is either cutting out or extremely slow. I don\u2019t have any Wi\u2011Fi access, and I really need an excellent internet speed on my phone. Can you help me get that fixed?"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-b10055b1dfc08aac",
+            "type": "function",
+            "function": {
+              "name": "telecom_get_customer_by_phone",
+              "arguments": "{\"phone_number\": \"555-123-2002\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+        "tool_call_id": "chatcmpl-tool-b10055b1dfc08aac",
+        "name": "telecom_get_customer_by_phone"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-8b0c330763715475",
+            "type": "function",
+            "function": {
+              "name": "telecom_get_details_by_id",
+              "arguments": "{\"id\": \"L1001\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2025-01-10\", \"last_sim_replacement_date\": null, \"suspension_start_date\": null}",
+        "tool_call_id": "chatcmpl-tool-8b0c330763715475",
+        "name": "telecom_get_details_by_id"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9351c69c5a1a0033",
+            "type": "function",
+            "function": {
+              "name": "telecom_get_data_usage",
+              "arguments": "{\"customer_id\": \"C1001\", \"line_id\": \"L1001\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "{\"line_id\": \"L1001\", \"data_used_gb\": \"3.2\", \"data_limit_gb\": \"5.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+        "tool_call_id": "chatcmpl-tool-9351c69c5a1a0033",
+        "name": "telecom_get_data_usage"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9f187174baf69aee",
+            "type": "function",
+            "function": {
+              "name": "telecom_enable_roaming",
+              "arguments": "{\"customer_id\": \"C1001\", \"line_id\": \"L1001\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Roaming enabled successfully",
+        "tool_call_id": "chatcmpl-tool-9f187174baf69aee",
+        "name": "telecom_enable_roaming"
+      },
+      {
+        "role": "assistant",
+        "content": "**Your roaming has been enabled on your line\u202fL1001.** \ud83c\udf89  \n\nHere\u2019s what that means for you right now while you\u2019re in France:\n\n| Item | Status |\n|------|--------|\n| **Roaming** | \u2705 Enabled |\n| **Data used this cycle** | 3.2\u202fGB of 5\u202fGB |\n| **Remaining data** | 1.8\u202fGB (plus any future refuel you might add) |\n| **Line status** | Active |\n\n### What to do next on your phone\n1. **Restart your device** \u2013 this forces it to re\u2011register on the local French network now that roaming is active.  \n2. **Check the data settings**:  \n   * iOS \u2192 *Settings* \u2192 *Cellular* \u2192 *Cellular Data Options* \u2192 make sure **Data Roaming** is turned **ON**.  \n   * Android \u2192 *Settings* \u2192 *Network & Internet* \u2192 *Mobile network* \u2192 enable **Data Roaming**.  \n3. **Select a network manually** (optional but often helps with speed):  \n   * iOS: *Settings* \u2192 *Cellular* \u2192 *Network Selection* \u2192 turn **Off** and pick a local carrier (e.g., Orange, SFR, Bouygues).  \n   * Android: *Settings* \u2192 *Network & Internet* \u2192 *Mobile network* \u2192 *Automatically select network* \u2192 turn **Off** and choose a carrier.  \n\n### If you still experience slow or dropped data\n- **Signal strength:** Move to a location with better reception (near a window, outdoors, or away from thick walls).  \n- **Data\u2011refuel:** If you run out of the remaining 1.8\u202fGB before your billing cycle ends, let me know and I can add more data instantly.  \n- **Device reset:** As a last resort, power the phone off, remove the SIM (if removable), wait 30\u202fseconds, re\u2011insert, and power back on.\n\n### Anything else?\n- I can **add extra data** now if you\u2019d like a larger buffer for the rest of your trip. Just tell me how many gigabytes you\u2019d like to purchase.  \n- If you\u2019re still having trouble after the steps above, I can **escalate to a human support agent** for deeper troubleshooting.\n\nLet me know how it goes or if you\u2019d like additional data or any other assistance!"
+      },
+      {
+        "role": "user",
+        "content": "None\n\n[User actions performed]\n[reboot_device]: Restarting network services...\nStatus Bar: \u2708\ufe0f Airplane Mode | \ud83d\udd0b 80%",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9e7c0f7c5d331e45",
+            "type": "function",
+            "function": {
+              "name": "reboot_device",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Restarting network services...\nStatus Bar: \u2708\ufe0f Airplane Mode | \ud83d\udd0b 80%",
+        "tool_call_id": "chatcmpl-tool-9e7c0f7c5d331e45",
+        "name": "reboot_device"
+      },
+      {
+        "role": "assistant",
+        "content": "It looks like the device is still in **Airplane\u202fMode** (the \u2708\ufe0f icon in the status bar). While Airplane\u202fMode is on, all cellular radios\u2014including the roaming connection you just enabled\u2014are turned off, which is why you\u2019re still seeing no or very slow data.\n\n### Quick fix: Turn off Airplane\u202fMode\n\n| Platform | Steps |\n|----------|-------|\n| **iPhone (iOS)** | 1. Swipe down from the top\u2011right corner to open **Control\u202fCenter**.<br>2. Tap the **Airplane\u202fMode** button (it should no longer be highlighted).<br>3. If the button is still on, tap it again to turn it off. |\n| **Android** | 1. Pull down the notification shade (swipe down from the top).<br>2. Look for the **Airplane\u202fMode** toggle (often a little airplane icon).<br>3. Tap it to disable the mode. |\n| **Settings app** (both) | 1. Open **Settings** \u2192 **Airplane\u202fMode** (or **Network & Internet** \u2192 **Airplane\u202fMode**).<br>2. Toggle the switch **off**. |\n\nAfter Airplane\u202fMode is off:\n\n1. **Make sure cellular data is enabled** (Settings \u2192 Cellular/Mobile data \u2192 toggle **On**).  \n2. **Verify Data Roaming is turned on** (you already enabled it on our side, but you also need the phone setting):<br>\u202f\u202f- iOS: *Settings \u2192 Cellular \u2192 Cellular Data Options \u2192 Data Roaming \u2192 On*.<br>\u202f\u202f- Android: *Settings \u2192 Network & Internet \u2192 Mobile network \u2192 Data Roaming \u2192 On*.  \n3. Give the phone a few seconds to reconnect to a local French carrier. You should see a network name (e.g., Orange, SFR) appear in the status bar.\n\n### If you still see very slow or intermittent data after that\n\n- **Move to a spot with stronger signal** (near a window or outdoors).  \n- **Manually select a network** (as described in my previous message) to pick the strongest local carrier.  \n- **Check remaining data** \u2013 you have 1.8\u202fGB left this billing cycle; let me know if you\u2019d like to purchase extra data.  \n\nLet me know once you\u2019ve turned off Airplane\u202fMode (or if you need any help with the steps), and we\u2019ll confirm that you\u2019re back online with full roaming speed."
+      },
+      {
+        "role": "user",
+        "content": "None\n\n[User actions performed]\n[toggle_airplane_mode]: Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-b25803ca9b634348",
+            "type": "function",
+            "function": {
+              "name": "toggle_airplane_mode",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+        "tool_call_id": "chatcmpl-tool-b25803ca9b634348",
+        "name": "toggle_airplane_mode"
+      },
+      {
+        "role": "assistant",
+        "content": "Great\u2014you\u2019ve turned Airplane\u202fMode off.\u202fNow the phone is seeing a cellular signal (but only 2G) and **Data is still disabled**. Let\u2019s get your mobile data turned on and make sure you\u2019re using the best available network.\n\n---\n\n## 1\ufe0f\u20e3 Enable Cellular Data on the Phone  \n\n| Platform | How to turn Data\u202fON |\n|----------|---------------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** (or **Mobile Data**).<br>2. Toggle **Cellular Data** to **ON**.<br>3. Scroll down to **Cellular Data Options** \u2192 make sure **Data Roaming** is **ON**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.<br>2. Turn the **Mobile data** switch **ON**.<br>3. Tap **Data roaming** and set it to **ON**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for the **Cellular/Data** icon (often looks like a tower or \u201c4G/5G\u201d symbol). Tap it until it lights up. |\n\n> **Why data is disabled:** Even though roaming is enabled on the line, the phone itself must have \u201cCellular Data\u201d turned on and \u201cData Roaming\u201d allowed. Once those toggles are on, the device will try to attach to a local carrier\u2019s data network.\n\n---\n\n## 2\ufe0f\u20e3 Switch to a Faster Network (3G/4G/5G)\n\nYour status bar currently shows **2G** (very slow). After you enable data, the phone should automatically select the best available network, but you can give it a nudge:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G LTE** (or **5G Auto** if your iPhone supports it).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Select **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if the device supports 5G).  \n\nIf the phone still shows 2G after a few seconds, try **manual network selection**:\n\n- **iPhone:** Settings \u2192 Cellular \u2192 Network Selection \u2192 Turn **Off** \u201cAutomatic\u201d \u2192 Pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 Turn it **Off** \u2192 Choose a carrier from the list.\n\n---\n\n## 3\ufe0f\u20e3 Verify Data is Working\n\n1. Open a browser or a data\u2011heavy app (YouTube, Maps).  \n2. You should see the network icon change from \u201c2G\u201d to \u201c4G/5G\u201d (or at least \u201c3G\u201d).  \n3. If the page loads quickly, you\u2019re good to go!  \n\nIf you still see **Data\u202fDisabled** after enabling the toggles, try a quick **restart** (power off \u2192 on) to let the phone re\u2011register with the local network.\n\n---\n\n## 4\ufe0f\u20e3 Optional: Add More Data (if you think you\u2019ll need it)\n\nYou have **1.8\u202fGB** remaining in this billing cycle. If you anticipate heavy usage (streaming video, large uploads, navigation, etc.) while you\u2019re abroad, let me know how many extra gigabytes you\u2019d like and I can **refuel data** on line\u202fL1001 instantly.\n\n---\n\n### Next Steps\n\n1. **Enable Cellular Data & Data Roaming** using the steps above.  \n2. **Select a faster network** (4G/5G) if it doesn\u2019t happen automatically.  \n3. Test a web page or app.\n\nLet me know once you\u2019ve done that, or if you run into any roadblocks (e.g., the \u201cData\u201d toggle won\u2019t turn on, or the network stays on 2G). I\u2019m here to help you get high\u2011speed internet on your phone right away!"
+      },
+      {
+        "role": "user",
+        "content": "Sure, I can turn the cellular data back on. Just to be clear\u2014should I start by toggling the \u201cMobile\u202fData\u201d setting on the phone, and then we can move on to selecting a faster network (3G/4G/5G) afterward? Let me know which step you\u2019d like me to do first."
+      },
+      {
+        "role": "assistant",
+        "content": "Exactly\u2014start with the **Mobile\u202fData** toggle, then move on to choosing the fastest network your phone can use.\n\n---\n\n## \u2705 Step\u202f1 \u2013 Turn Mobile\u202fData (Cellular Data) ON  \n\n| Device | How to enable it |\n|--------|-----------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** (or **Mobile Data**).<br>2. Flip the **Cellular Data** switch to **ON**.<br>3. Scroll down to **Cellular Data Options** \u2192 make sure **Data\u202fRoaming** is also **ON**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.<br>2. Toggle **Mobile data** to **ON**.<br>3. Tap **Data roaming** and set it to **ON**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for the **cellular/data** icon (often looks like a tower or \u201c4G/5G\u201d symbol). Tap it until it lights up. |\n\n> **Why this first?**  \n> The phone cannot attach to any data network until the **Mobile\u202fData** switch is on. Enabling it also lets the roaming setting you already activated on our side take effect.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Select the Fastest Available Network (3G/4G/5G)\n\nOnce mobile data is on, the phone will automatically try to use the best network. If it stays on 2G, force a higher\u2011speed mode:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G\u202fLTE** (or **5G Auto** if your iPhone supports 5G).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Pick **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if 5G is available).  \n\n### Manual network selection (if it still shows 2G)  \n- **iPhone:** Settings \u2192 Cellular \u2192 **Network Selection** \u2192 turn **Off** \u201cAutomatic\u201d \u2192 pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 turn **Off** \u2192 choose a carrier from the list.\n\n---\n\n## \u2705 What to do after the two steps  \n\n1. **Verify the status bar:** It should change from \u201c2G\u201d to \u201c4G\u201d/\u201c5G\u201d (or at least \u201c3G\u201d).  \n2. **Test a data\u2011heavy app** (YouTube, Google Maps, a website). If it loads quickly, you\u2019re all set.  \n\nIf you still see \u201cData\u202fDisabled\u201d after toggling mobile data, try a quick **restart** (power off \u2192 on) to let the phone re\u2011register with the local network.\n\n---\n\n### Next move\n\n1\ufe0f\u20e3 **Enable Mobile\u202fData** (and confirm Data\u202fRoaming is on).  \n2\ufe0f\u20e3 **Let me know** when that\u2019s done, and we\u2019ll move on to confirming you\u2019re on a faster network.\n\nFeel free to ask if any of the toggles are greyed out or you hit a snag\u2014happy to walk you through it!"
+      },
+      {
+        "role": "user",
+        "content": "None\n\n[User actions performed]\n[toggle_data]: Mobile Data is now ON.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd3d Data Saver | \ud83d\udd0b 80%",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-a7ae992f2377cf01",
+            "type": "function",
+            "function": {
+              "name": "toggle_data",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Mobile Data is now ON.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd3d Data Saver | \ud83d\udd0b 80%",
+        "tool_call_id": "chatcmpl-tool-a7ae992f2377cf01",
+        "name": "toggle_data"
+      },
+      {
+        "role": "assistant",
+        "content": "Great\u2014Mobile\u202fData is now ON, and the phone shows **Data\u202fEnabled**. The remaining issues are:\n\n1. **You\u2019re still on a 2G network** (very slow).  \n2. **Data\u202fSaver** is turned on, which throttles background traffic and can make the connection feel \u201cslow\u201d even on a better network.\n\nLet\u2019s fix both.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Turn off Data\u202fSaver  \n\n| Platform | How to disable Data\u202fSaver |\n|----------|---------------------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options**.<br>2. Find **Low Data Mode** and toggle it **OFF**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Data Saver** (or **Network & internet** \u2192 **Data usage** \u2192 **Data Saver**).<br>2. Switch the toggle **OFF**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for a **Data Saver**/**Low Data Mode** icon (often a downward arrow). Tap it to turn it off. |\n\n> **Why:** Data\u202fSaver deliberately limits background traffic and may force the phone to stay on the lowest\u2011speed network to conserve data. Turning it off lets the device negotiate the fastest data connection available.\n\n---\n\n## \ud83d\udcf6 Step\u202f3 \u2013 Switch to a Faster network (3G/4G/5G)\n\nAfter Data\u202fSaver is off, the phone should automatically try to move from 2G to a higher\u2011speed network. If it stays on 2G, force a higher\u2011speed mode:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G\u202fLTE** (or **5G Auto** if your iPhone supports 5G).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Select **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if 5G is supported).  \n\n### Manual network selection (if still stuck on 2G)  \n\n- **iPhone:** Settings \u2192 Cellular \u2192 **Network Selection** \u2192 toggle **Off** \u201cAutomatic\u201d \u2192 pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 toggle **Off** \u2192 choose a carrier from the list.\n\nOnce you select a carrier, wait a few seconds for the phone to re\u2011register. The status bar should change from \u201c2G\u201d to \u201c4G\u201d/\u201c5G\u201d (or at least \u201c3G\u201d).\n\n---\n\n## \u2705 Quick verification\n\n1. **Look at the status bar:** You should see an icon like **4G**, **LTE**, **5G**, or **3G** instead of \u201c2G\u201d.  \n2. **Open a web page or a streaming app** (YouTube, Google Maps). The content should load quickly.  \n\nIf you still see \u201c2G\u201d after disabling Data\u202fSaver and forcing a higher\u2011speed mode, try a **restart** (power off \u2192 on) to let the phone fully re\u2011register with the local network.\n\n---\n\n### Next actions for you\n\n1. **Turn off Data\u202fSaver** (follow the table above).  \n2. **Select a faster network** (4G/5G) using the steps for your device.  \n3. **Tell me the result** \u2013 what the status bar now shows and whether a test page loads quickly.\n\nIf you run into any hiccups (toggle greyed out, network list empty, etc.), let me know the exact message and we\u2019ll troubleshoot further. Once you\u2019re on a fast network, you\u2019ll have the high\u2011speed internet you need while you\u2019re in France!"
+      },
+      {
+        "role": "user",
+        "content": "None\n\n[User actions performed]\n[toggle_data_saver_mode]: Data Saver Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-91c6c5fd82a81864",
+            "type": "function",
+            "function": {
+              "name": "toggle_data_saver_mode",
+              "arguments": "{}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Data Saver Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_call_id": "chatcmpl-tool-91c6c5fd82a81864",
+        "name": "toggle_data_saver_mode"
+      },
+      {
+        "role": "assistant",
+        "content": "Excellent\u2014Data\u202fSaver is now off. The phone still shows **2G**, which explains the sluggish performance. Let\u2019s push it onto a faster cellular tier (3G/4G/5G).\n\n---\n\n## \ud83d\udcf6 Step\u202f4 \u2013 Force the phone to use a higher\u2011speed network\n\n### If you\u2019re on **iPhone (iOS)**  \n\n1. **Open Settings** \u2192 **Cellular** (or **Mobile Data**).  \n2. Tap **Cellular Data Options**.  \n3. Choose **Voice & Data** \u2192 select **4G\u202fLTE** (or **5G Auto** if your iPhone model supports 5G).  \n4. **Optional \u2013 Manual carrier selection** (helps if the phone is \u201cstuck\u201d on 2G):  \n   * Settings \u2192 **Cellular** \u2192 **Network Selection**.  \n   * Toggle **Automatic** **off**.  \n   * A list of local carriers will appear (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n   * Tap the carrier with the strongest signal, then wait a few seconds for the phone to reconnect.  \n\n### If you\u2019re on **Android**  \n\n1. **Open Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.  \n2. Find **Preferred network type** (sometimes called **Network mode** or **Preferred network**).  \n3. Choose **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if your device supports 5G).  \n4. **Optional \u2013 Manual carrier selection**:  \n   * Settings \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Automatically select network**.  \n   * Turn that toggle **off**.  \n   * A list of available French operators will appear (e.g., **Orange**, **SFR**, **Bouygues**, **Free Mobile**).  \n   * Select the one with the strongest signal bar, then wait a moment for registration.  \n\n### Quick check after you make the change  \n\n- **Status bar** should change from \u201c2G\u201d to **3G**, **4G**, **LTE**, or **5G**.  \n- The signal\u2011strength icon (the little bars) may also improve from \u201c\ud83d\udcf6\u00b9 Poor\u201d to a higher number.  \n\n---\n\n## \ud83d\udd01 Restart if the network still won\u2019t upgrade  \n\nSometimes the radio needs a fresh start:\n\n1. Power the phone **off** (hold the power button, choose **Power off**).  \n2. Wait ~30\u202fseconds.  \n3. Power it **on** again.  \n\nWhen the device boots, it will re\u2011scan for the best available network automatically.\n\n---\n\n## \ud83d\udcca What to do next  \n\n1. **Apply the \u201cPreferred network type\u201d change** (or manual carrier selection) for your device.  \n2. **Wait a few seconds** and look at the status bar.  \n3. If it still shows **2G**, **restart the phone** and let it reconnect.  \n\nOnce the bar changes to **3G/4G/5G**, open a web page or a streaming app (YouTube, Google Maps, etc.) to confirm you now have a fast connection.\n\n---\n\n### Need more help?\n\n- If the **Network Selection** list is empty or you can\u2019t change the **Preferred network type**, let me know the exact screen you see (e.g., \u201cthe Preferred network type option is greyed out\u201d).  \n- If you\u2019re on a **basic/older device** that only supports 2G/3G, we can discuss a **temporary data\u2011refuel** or a **device upgrade** option, but most modern phones sold in the U.S. will handle 4G/LTE in France.\n\nLet me know once you\u2019ve made the change (or if you hit any roadblocks), and we\u2019ll verify you\u2019re back to high\u2011speed internet!"
+      },
+      {
+        "role": "user",
+        "content": "None\n\n[User actions performed]\n[set_network_mode_preference]: Failed to set network mode: 'LTE' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-8760ed345834d708",
+            "type": "function",
+            "function": {
+              "name": "set_network_mode_preference",
+              "arguments": "{\"mode\": \"LTE\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Failed to set network mode: 'LTE' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_call_id": "chatcmpl-tool-8760ed345834d708",
+        "name": "set_network_mode_preference"
+      },
+      {
+        "role": "assistant",
+        "content": "**Got it \u2013 the phone is telling you that \u201cLTE\u201d isn\u2019t a recognized choice.**  \nOn most Android devices the network\u2011type options are named a little differently (e.g., **4G\u202fonly**, **4G\u202f/\u202f5G\u202fpreferred**, **3G\u202fonly**, **2G\u202fonly**). Let\u2019s pick one of the valid ones and then give the phone a moment to reconnect.\n\n---\n\n## \ud83d\udcf6 Step\u202f1 \u2013 Change the network\u2011mode to a 4G option\n\n1. **Open Settings** on the phone.  \n2. Tap **Network & Internet** (or **Connections**, depending on the UI).  \n3. Choose **Mobile network**.  \n4. Look for **Preferred network type**, **Network mode**, or **Preferred network**.  \n5. **Select one of the following** (both are valid for a fast connection):  \n   - **4g_only** \u2013 forces the phone to use 4G/LTE whenever it\u2019s available.  \n   - **4g_5g_preferred** \u2013 uses 5G if the device supports it, otherwise falls back to 4G.  \n\n   *If you see a dropdown list, tap it and pick the option that reads \u201c4G\u202fonly\u201d or \u201c4G/5G\u202fpreferred.\u201d*  \n\n6. Confirm the change (you may have to press **OK** or **Apply**).\n\n> **Why \u201c4g_only\u201d works:** It\u2019s one of the options the system recognises, so the phone can actually switch from the current 2G mode to the faster LTE band.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Let the phone re\u2011register\n\n- **Stay on the same screen for a few seconds** \u2013 the status bar should change from **2G** to **4G**, **LTE**, or **5G** (if your device supports it).  \n- If the icon stays on 2G, **pull down the notification shade** and tap the **mobile\u2011network icon** (often a small tower) a couple of times; this forces a quick re\u2011scan.\n\n---\n\n## \ud83d\udcf6 Step\u202f3 \u2013 (Optional) Manually pick a local carrier\n\nIf the phone still clings to 2G after you\u2019ve set the mode to 4G\u2011only, try a manual carrier selection:\n\n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Automatically select network** \u2192 toggle **Off**.  \n2. A list of French operators (e.g., **Orange**, **SFR**, **Bouygues Telecom**, **Free Mobile**) will appear.  \n3. Tap the carrier that shows the strongest signal bar, then wait a few seconds for registration.  \n\nYou should then see the status bar switch to **4G/LTE** (or **5G**).\n\n---\n\n## \ud83d\udd01 Restart if it still won\u2019t upgrade\n\nSometimes the radio needs a fresh start:\n\n1. **Power off** the phone (hold the power button \u2192 **Power off**).  \n2. Wait **\u224830\u202fseconds**.  \n3. **Power on** again.  \n4. After boot, the phone will automatically scan for the best available network, which should now be 4G/LTE.\n\n---\n\n## \u2705 Quick verification checklist\n\n| \u2705 | What to look for |\n|---|-------------------|\n| 1 | **Status bar** shows **4G**, **LTE**, or **5G** (instead of \u201c2G\u201d). |\n| 2 | Signal\u2011strength icon improves from **\ud83d\udcf6\u00b9 Poor** to a higher number (\ud83d\udcf6\u00b3, \ud83d\udcf6\u2074, etc.). |\n| 3 | Open a data\u2011heavy app (YouTube, Google Maps, a web page). It should load quickly without the \u201cbuffering\u201d you experienced on 2G. |\n\n---\n\n## \ud83c\udfaf What to do next\n\n1. **Set the network mode** to **4g_only** (or **4g_5g_preferred**) using the steps above.  \n2. **Tell me what the status bar shows** after the change (e.g., \u201cit now says 4G\u201d or \u201cstill 2G\u201d).  \n3. If it\u2019s still stuck on 2G, try the **manual carrier selection** or the **restart** and let me know the result.\n\nOnce you\u2019re on a 4G/LTE (or 5G) connection, you\u2019ll have the fast, reliable internet you need while you\u2019re in France. I\u2019m here if anything looks odd or you hit a snag!"
+      },
+      {
+        "role": "user",
+        "content": "Got it\u2014I'll set the network mode to **4G\u202fonly** now. Once that\u2019s done, I\u2019ll let you know what the status bar shows."
+      },
+      {
+        "role": "assistant",
+        "content": "Sounds good\u2014just let me know what the status bar looks like after you switch to **4G\u202fonly** (or if any error pops up). I\u2019ll be right here to help you get that fast connection working!"
+      },
+      {
+        "role": "user",
+        "content": "None\n\n[User actions performed]\n[set_network_mode_preference]: Preferred Network Mode set to: 4g_only\nStatus Bar: \ud83d\udcf6\u00b3 Good | 4G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_calls": [
+          {
+            "id": "chatcmpl-tool-9faeecaa1b52d398",
+            "type": "function",
+            "function": {
+              "name": "set_network_mode_preference",
+              "arguments": "{\"mode\": \"4g_only\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "content": "Preferred Network Mode set to: 4g_only\nStatus Bar: \ud83d\udcf6\u00b3 Good | 4G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_call_id": "chatcmpl-tool-9faeecaa1b52d398",
+        "name": "set_network_mode_preference"
+      },
+      {
+        "role": "assistant",
+        "content": "\u2705 **Great!** Your phone is now on **4G** with a solid \u201c\ud83d\udcf6\u00b3\u202fGood\u201d signal and data is enabled. That should give you the fast, reliable internet you need while you\u2019re in France.\n\n### Quick sanity check\n1. Open a web page (e.g., https://www.google.com) or launch a data\u2011heavy app like YouTube, Maps, or a streaming service.  \n2. You should see pages load quickly and videos play without constant buffering.\n\nIf everything looks good, you\u2019re all set! \ud83c\udf89\n\n---\n\n## What\u2019s next?\n\n| Option | Why you might want it |\n|--------|-----------------------|\n| **Add extra data** | You have 1.8\u202fGB left in this billing cycle. If you anticipate heavy usage (streaming video, large uploads, navigation, etc.), let me know how many additional gigabytes you\u2019d like and I can **refuel data** on line\u202fL1001 instantly. |\n| **Check your current usage** | I can pull the latest data\u2011usage details for you to see exactly how much you\u2019ve used so far. |\n| **Billing help** | Need a copy of your latest bill, or want to set up a payment? I can retrieve it for you. |\n| **Other issues** | Anything else\u2014Wi\u2011Fi, device settings, plan changes, etc.\u2014just let me know. |\n\nJust tell me which (if any) of the above you\u2019d like to do, or let me know if everything is working perfectly and you need nothing further. Happy travels!"
+      },
+      {
+        "role": "user",
+        "content": "That\u2019s perfect\u2014thanks for the help! The 4G connection is solid and everything\u2019s loading quickly now. I\u2019m good for the moment. If I run into anything else, I\u2019ll reach out."
+      },
+      {
+        "role": "assistant",
+        "content": "You\u2019re very welcome! I\u2019m glad the 4G connection is working well for you. Enjoy your time in France, and feel free to reach out anytime you need assistance\u2014whether it\u2019s more data, billing help, or anything else.\n\nSafe travels! \ud83c\udf0d\ud83d\udcf1"
+      }
+    ],
+    "steps": [
+      {
+        "step": 0,
+        "timestamp": "2026-12-11T16:49:33.240089",
+        "message_type": "llm_response",
+        "content": "Hi! How can I help you today?",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 0,
+        "timestamp": "2026-12-11T16:49:33.933791",
+        "message_type": "user_message",
+        "content": "Hi, I\u2019m John Smith (555\u2011123\u20112002). I\u2019m currently in France and my mobile data is either cutting out or extremely slow. I don\u2019t have any Wi\u2011Fi access, and I really need an excellent internet speed on my phone. Can you help me get that fixed?",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 1,
+        "timestamp": "2026-12-11T16:49:33.933801",
+        "message_type": "tool_call",
+        "content": null,
+        "tool_name": "telecom_get_customer_by_phone",
+        "tool_arguments": {
+          "phone_number": "555-123-2002"
+        },
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 1,
+        "timestamp": "2026-12-11T16:49:35.233996",
+        "message_type": "tool_result",
+        "content": null,
+        "tool_name": "telecom_get_customer_by_phone",
+        "tool_arguments": null,
+        "tool_result": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [\"L1001\", \"L1002\", \"L1003\"], \"bill_ids\": [\"B1001\", \"B1002\", \"B1003\"], \"created_at\": \"2025-01-15 10:30:00\", \"last_extension_date\": null, \"goodwill_credit_used_this_year\": 25.0}",
+        "tool_error": false
+      },
+      {
+        "step": 2,
+        "timestamp": "2026-12-11T16:49:35.234009",
+        "message_type": "tool_call",
+        "content": null,
+        "tool_name": "telecom_get_details_by_id",
+        "tool_arguments": {
+          "id": "L1001"
+        },
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 2,
+        "timestamp": "2026-12-11T16:49:36.668442",
+        "message_type": "tool_result",
+        "content": null,
+        "tool_name": "telecom_get_details_by_id",
+        "tool_arguments": null,
+        "tool_result": "{\"line_id\": \"L1001\", \"phone_number\": \"555-123-2001\", \"status\": \"Active\", \"plan_id\": \"P1001\", \"device_id\": \"D1001\", \"data_used_gb\": 3.2, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2025-01-10\", \"last_sim_replacement_date\": null, \"suspension_start_date\": null}",
+        "tool_error": false
+      },
+      {
+        "step": 3,
+        "timestamp": "2026-12-11T16:49:36.668451",
+        "message_type": "tool_call",
+        "content": null,
+        "tool_name": "telecom_get_data_usage",
+        "tool_arguments": {
+          "customer_id": "C1001",
+          "line_id": "L1001"
+        },
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 3,
+        "timestamp": "2026-12-11T16:49:37.794175",
+        "message_type": "tool_result",
+        "content": null,
+        "tool_name": "telecom_get_data_usage",
+        "tool_arguments": null,
+        "tool_result": "{\"line_id\": \"L1001\", \"data_used_gb\": \"3.2\", \"data_limit_gb\": \"5.0\", \"data_refueling_gb\": \"0.0\", \"cycle_end_date\": \"2025-02-28\"}",
+        "tool_error": false
+      },
+      {
+        "step": 4,
+        "timestamp": "2026-12-11T16:49:37.794186",
+        "message_type": "tool_call",
+        "content": null,
+        "tool_name": "telecom_enable_roaming",
+        "tool_arguments": {
+          "customer_id": "C1001",
+          "line_id": "L1001"
+        },
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 4,
+        "timestamp": "2026-12-11T16:49:39.278202",
+        "message_type": "tool_result",
+        "content": null,
+        "tool_name": "telecom_enable_roaming",
+        "tool_arguments": null,
+        "tool_result": "Roaming enabled successfully",
+        "tool_error": false
+      },
+      {
+        "step": 5,
+        "timestamp": "2026-12-11T16:49:39.278211",
+        "message_type": "llm_response",
+        "content": "**Your roaming has been enabled on your line\u202fL1001.** \ud83c\udf89  \n\nHere\u2019s what that means for you right now while you\u2019re in France:\n\n| Item | Status |\n|------|--------|\n| **Roaming** | \u2705 Enabled |\n| **Data used this cycle** | 3.2\u202fGB of 5\u202fGB |\n| **Remaining data** | 1.8\u202fGB (plus any future refuel you might add) |\n| **Line status** | Active |\n\n### What to do next on your phone\n1. **Restart your device** \u2013 this forces it to re\u2011register on the local French network now that roaming is active.  \n2. **Check the data settings**:  \n   * iOS \u2192 *Settings* \u2192 *Cellular* \u2192 *Cellular Data Options* \u2192 make sure **Data Roaming** is turned **ON**.  \n   * Android \u2192 *Settings* \u2192 *Network & Internet* \u2192 *Mobile network* \u2192 enable **Data Roaming**.  \n3. **Select a network manually** (optional but often helps with speed):  \n   * iOS: *Settings* \u2192 *Cellular* \u2192 *Network Selection* \u2192 turn **Off** and pick a local carrier (e.g., Orange, SFR, Bouygues).  \n   * Android: *Settings* \u2192 *Network & Internet* \u2192 *Mobile network* \u2192 *Automatically select network* \u2192 turn **Off** and choose a carrier.  \n\n### If you still experience slow or dropped data\n- **Signal strength:** Move to a location with better reception (near a window, outdoors, or away from thick walls).  \n- **Data\u2011refuel:** If you run out of the remaining 1.8\u202fGB before your billing cycle ends, let me know and I can add more data instantly.  \n- **Device reset:** As a last resort, power the phone off, remove the SIM (if removable), wait 30\u202fseconds, re\u2011insert, and power back on.\n\n### Anything else?\n- I can **add extra data** now if you\u2019d like a larger buffer for the rest of your trip. Just tell me how many gigabytes you\u2019d like to purchase.  \n- If you\u2019re still having trouble after the steps above, I can **escalate to a human support agent** for deeper troubleshooting.\n\nLet me know how it goes or if you\u2019d like additional data or any other assistance!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 6,
+        "timestamp": "2026-12-11T16:49:45.360433",
+        "message_type": "user_message",
+        "content": "None\n\n[User actions performed]\n[reboot_device]: Restarting network services...\nStatus Bar: \u2708\ufe0f Airplane Mode | \ud83d\udd0b 80%",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 7,
+        "timestamp": "2026-12-11T16:49:45.360485",
+        "message_type": "llm_response",
+        "content": "It looks like the device is still in **Airplane\u202fMode** (the \u2708\ufe0f icon in the status bar). While Airplane\u202fMode is on, all cellular radios\u2014including the roaming connection you just enabled\u2014are turned off, which is why you\u2019re still seeing no or very slow data.\n\n### Quick fix: Turn off Airplane\u202fMode\n\n| Platform | Steps |\n|----------|-------|\n| **iPhone (iOS)** | 1. Swipe down from the top\u2011right corner to open **Control\u202fCenter**.<br>2. Tap the **Airplane\u202fMode** button (it should no longer be highlighted).<br>3. If the button is still on, tap it again to turn it off. |\n| **Android** | 1. Pull down the notification shade (swipe down from the top).<br>2. Look for the **Airplane\u202fMode** toggle (often a little airplane icon).<br>3. Tap it to disable the mode. |\n| **Settings app** (both) | 1. Open **Settings** \u2192 **Airplane\u202fMode** (or **Network & Internet** \u2192 **Airplane\u202fMode**).<br>2. Toggle the switch **off**. |\n\nAfter Airplane\u202fMode is off:\n\n1. **Make sure cellular data is enabled** (Settings \u2192 Cellular/Mobile data \u2192 toggle **On**).  \n2. **Verify Data Roaming is turned on** (you already enabled it on our side, but you also need the phone setting):<br>\u202f\u202f- iOS: *Settings \u2192 Cellular \u2192 Cellular Data Options \u2192 Data Roaming \u2192 On*.<br>\u202f\u202f- Android: *Settings \u2192 Network & Internet \u2192 Mobile network \u2192 Data Roaming \u2192 On*.  \n3. Give the phone a few seconds to reconnect to a local French carrier. You should see a network name (e.g., Orange, SFR) appear in the status bar.\n\n### If you still see very slow or intermittent data after that\n\n- **Move to a spot with stronger signal** (near a window or outdoors).  \n- **Manually select a network** (as described in my previous message) to pick the strongest local carrier.  \n- **Check remaining data** \u2013 you have 1.8\u202fGB left this billing cycle; let me know if you\u2019d like to purchase extra data.  \n\nLet me know once you\u2019ve turned off Airplane\u202fMode (or if you need any help with the steps), and we\u2019ll confirm that you\u2019re back online with full roaming speed.",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 8,
+        "timestamp": "2026-12-11T16:49:49.173927",
+        "message_type": "user_message",
+        "content": "None\n\n[User actions performed]\n[toggle_airplane_mode]: Airplane Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf5 Data Disabled | \ud83d\udd0b 80%",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 9,
+        "timestamp": "2026-12-11T16:49:49.173984",
+        "message_type": "llm_response",
+        "content": "Great\u2014you\u2019ve turned Airplane\u202fMode off.\u202fNow the phone is seeing a cellular signal (but only 2G) and **Data is still disabled**. Let\u2019s get your mobile data turned on and make sure you\u2019re using the best available network.\n\n---\n\n## 1\ufe0f\u20e3 Enable Cellular Data on the Phone  \n\n| Platform | How to turn Data\u202fON |\n|----------|---------------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** (or **Mobile Data**).<br>2. Toggle **Cellular Data** to **ON**.<br>3. Scroll down to **Cellular Data Options** \u2192 make sure **Data Roaming** is **ON**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.<br>2. Turn the **Mobile data** switch **ON**.<br>3. Tap **Data roaming** and set it to **ON**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for the **Cellular/Data** icon (often looks like a tower or \u201c4G/5G\u201d symbol). Tap it until it lights up. |\n\n> **Why data is disabled:** Even though roaming is enabled on the line, the phone itself must have \u201cCellular Data\u201d turned on and \u201cData Roaming\u201d allowed. Once those toggles are on, the device will try to attach to a local carrier\u2019s data network.\n\n---\n\n## 2\ufe0f\u20e3 Switch to a Faster Network (3G/4G/5G)\n\nYour status bar currently shows **2G** (very slow). After you enable data, the phone should automatically select the best available network, but you can give it a nudge:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G LTE** (or **5G Auto** if your iPhone supports it).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Select **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if the device supports 5G).  \n\nIf the phone still shows 2G after a few seconds, try **manual network selection**:\n\n- **iPhone:** Settings \u2192 Cellular \u2192 Network Selection \u2192 Turn **Off** \u201cAutomatic\u201d \u2192 Pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 Turn it **Off** \u2192 Choose a carrier from the list.\n\n---\n\n## 3\ufe0f\u20e3 Verify Data is Working\n\n1. Open a browser or a data\u2011heavy app (YouTube, Maps).  \n2. You should see the network icon change from \u201c2G\u201d to \u201c4G/5G\u201d (or at least \u201c3G\u201d).  \n3. If the page loads quickly, you\u2019re good to go!  \n\nIf you still see **Data\u202fDisabled** after enabling the toggles, try a quick **restart** (power off \u2192 on) to let the phone re\u2011register with the local network.\n\n---\n\n## 4\ufe0f\u20e3 Optional: Add More Data (if you think you\u2019ll need it)\n\nYou have **1.8\u202fGB** remaining in this billing cycle. If you anticipate heavy usage (streaming video, large uploads, navigation, etc.) while you\u2019re abroad, let me know how many extra gigabytes you\u2019d like and I can **refuel data** on line\u202fL1001 instantly.\n\n---\n\n### Next Steps\n\n1. **Enable Cellular Data & Data Roaming** using the steps above.  \n2. **Select a faster network** (4G/5G) if it doesn\u2019t happen automatically.  \n3. Test a web page or app.\n\nLet me know once you\u2019ve done that, or if you run into any roadblocks (e.g., the \u201cData\u201d toggle won\u2019t turn on, or the network stays on 2G). I\u2019m here to help you get high\u2011speed internet on your phone right away!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 10,
+        "timestamp": "2026-12-11T16:49:54.627565",
+        "message_type": "user_message",
+        "content": "Sure, I can turn the cellular data back on. Just to be clear\u2014should I start by toggling the \u201cMobile\u202fData\u201d setting on the phone, and then we can move on to selecting a faster network (3G/4G/5G) afterward? Let me know which step you\u2019d like me to do first.",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 11,
+        "timestamp": "2026-12-11T16:49:54.627585",
+        "message_type": "llm_response",
+        "content": "Exactly\u2014start with the **Mobile\u202fData** toggle, then move on to choosing the fastest network your phone can use.\n\n---\n\n## \u2705 Step\u202f1 \u2013 Turn Mobile\u202fData (Cellular Data) ON  \n\n| Device | How to enable it |\n|--------|-----------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** (or **Mobile Data**).<br>2. Flip the **Cellular Data** switch to **ON**.<br>3. Scroll down to **Cellular Data Options** \u2192 make sure **Data\u202fRoaming** is also **ON**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.<br>2. Toggle **Mobile data** to **ON**.<br>3. Tap **Data roaming** and set it to **ON**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for the **cellular/data** icon (often looks like a tower or \u201c4G/5G\u201d symbol). Tap it until it lights up. |\n\n> **Why this first?**  \n> The phone cannot attach to any data network until the **Mobile\u202fData** switch is on. Enabling it also lets the roaming setting you already activated on our side take effect.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Select the Fastest Available Network (3G/4G/5G)\n\nOnce mobile data is on, the phone will automatically try to use the best network. If it stays on 2G, force a higher\u2011speed mode:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G\u202fLTE** (or **5G Auto** if your iPhone supports 5G).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Pick **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if 5G is available).  \n\n### Manual network selection (if it still shows 2G)  \n- **iPhone:** Settings \u2192 Cellular \u2192 **Network Selection** \u2192 turn **Off** \u201cAutomatic\u201d \u2192 pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 turn **Off** \u2192 choose a carrier from the list.\n\n---\n\n## \u2705 What to do after the two steps  \n\n1. **Verify the status bar:** It should change from \u201c2G\u201d to \u201c4G\u201d/\u201c5G\u201d (or at least \u201c3G\u201d).  \n2. **Test a data\u2011heavy app** (YouTube, Google Maps, a website). If it loads quickly, you\u2019re all set.  \n\nIf you still see \u201cData\u202fDisabled\u201d after toggling mobile data, try a quick **restart** (power off \u2192 on) to let the phone re\u2011register with the local network.\n\n---\n\n### Next move\n\n1\ufe0f\u20e3 **Enable Mobile\u202fData** (and confirm Data\u202fRoaming is on).  \n2\ufe0f\u20e3 **Let me know** when that\u2019s done, and we\u2019ll move on to confirming you\u2019re on a faster network.\n\nFeel free to ask if any of the toggles are greyed out or you hit a snag\u2014happy to walk you through it!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 12,
+        "timestamp": "2026-12-11T16:49:58.092763",
+        "message_type": "user_message",
+        "content": "None\n\n[User actions performed]\n[toggle_data]: Mobile Data is now ON.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd3d Data Saver | \ud83d\udd0b 80%",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 13,
+        "timestamp": "2026-12-11T16:49:58.092821",
+        "message_type": "llm_response",
+        "content": "Great\u2014Mobile\u202fData is now ON, and the phone shows **Data\u202fEnabled**. The remaining issues are:\n\n1. **You\u2019re still on a 2G network** (very slow).  \n2. **Data\u202fSaver** is turned on, which throttles background traffic and can make the connection feel \u201cslow\u201d even on a better network.\n\nLet\u2019s fix both.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Turn off Data\u202fSaver  \n\n| Platform | How to disable Data\u202fSaver |\n|----------|---------------------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options**.<br>2. Find **Low Data Mode** and toggle it **OFF**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Data Saver** (or **Network & internet** \u2192 **Data usage** \u2192 **Data Saver**).<br>2. Switch the toggle **OFF**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for a **Data Saver**/**Low Data Mode** icon (often a downward arrow). Tap it to turn it off. |\n\n> **Why:** Data\u202fSaver deliberately limits background traffic and may force the phone to stay on the lowest\u2011speed network to conserve data. Turning it off lets the device negotiate the fastest data connection available.\n\n---\n\n## \ud83d\udcf6 Step\u202f3 \u2013 Switch to a Faster network (3G/4G/5G)\n\nAfter Data\u202fSaver is off, the phone should automatically try to move from 2G to a higher\u2011speed network. If it stays on 2G, force a higher\u2011speed mode:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G\u202fLTE** (or **5G Auto** if your iPhone supports 5G).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Select **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if 5G is supported).  \n\n### Manual network selection (if still stuck on 2G)  \n\n- **iPhone:** Settings \u2192 Cellular \u2192 **Network Selection** \u2192 toggle **Off** \u201cAutomatic\u201d \u2192 pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 toggle **Off** \u2192 choose a carrier from the list.\n\nOnce you select a carrier, wait a few seconds for the phone to re\u2011register. The status bar should change from \u201c2G\u201d to \u201c4G\u201d/\u201c5G\u201d (or at least \u201c3G\u201d).\n\n---\n\n## \u2705 Quick verification\n\n1. **Look at the status bar:** You should see an icon like **4G**, **LTE**, **5G**, or **3G** instead of \u201c2G\u201d.  \n2. **Open a web page or a streaming app** (YouTube, Google Maps). The content should load quickly.  \n\nIf you still see \u201c2G\u201d after disabling Data\u202fSaver and forcing a higher\u2011speed mode, try a **restart** (power off \u2192 on) to let the phone fully re\u2011register with the local network.\n\n---\n\n### Next actions for you\n\n1. **Turn off Data\u202fSaver** (follow the table above).  \n2. **Select a faster network** (4G/5G) using the steps for your device.  \n3. **Tell me the result** \u2013 what the status bar now shows and whether a test page loads quickly.\n\nIf you run into any hiccups (toggle greyed out, network list empty, etc.), let me know the exact message and we\u2019ll troubleshoot further. Once you\u2019re on a fast network, you\u2019ll have the high\u2011speed internet you need while you\u2019re in France!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 14,
+        "timestamp": "2026-12-11T16:50:03.096501",
+        "message_type": "user_message",
+        "content": "None\n\n[User actions performed]\n[toggle_data_saver_mode]: Data Saver Mode is now OFF.\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 15,
+        "timestamp": "2026-12-11T16:50:03.096549",
+        "message_type": "llm_response",
+        "content": "Excellent\u2014Data\u202fSaver is now off. The phone still shows **2G**, which explains the sluggish performance. Let\u2019s push it onto a faster cellular tier (3G/4G/5G).\n\n---\n\n## \ud83d\udcf6 Step\u202f4 \u2013 Force the phone to use a higher\u2011speed network\n\n### If you\u2019re on **iPhone (iOS)**  \n\n1. **Open Settings** \u2192 **Cellular** (or **Mobile Data**).  \n2. Tap **Cellular Data Options**.  \n3. Choose **Voice & Data** \u2192 select **4G\u202fLTE** (or **5G Auto** if your iPhone model supports 5G).  \n4. **Optional \u2013 Manual carrier selection** (helps if the phone is \u201cstuck\u201d on 2G):  \n   * Settings \u2192 **Cellular** \u2192 **Network Selection**.  \n   * Toggle **Automatic** **off**.  \n   * A list of local carriers will appear (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n   * Tap the carrier with the strongest signal, then wait a few seconds for the phone to reconnect.  \n\n### If you\u2019re on **Android**  \n\n1. **Open Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.  \n2. Find **Preferred network type** (sometimes called **Network mode** or **Preferred network**).  \n3. Choose **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if your device supports 5G).  \n4. **Optional \u2013 Manual carrier selection**:  \n   * Settings \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Automatically select network**.  \n   * Turn that toggle **off**.  \n   * A list of available French operators will appear (e.g., **Orange**, **SFR**, **Bouygues**, **Free Mobile**).  \n   * Select the one with the strongest signal bar, then wait a moment for registration.  \n\n### Quick check after you make the change  \n\n- **Status bar** should change from \u201c2G\u201d to **3G**, **4G**, **LTE**, or **5G**.  \n- The signal\u2011strength icon (the little bars) may also improve from \u201c\ud83d\udcf6\u00b9 Poor\u201d to a higher number.  \n\n---\n\n## \ud83d\udd01 Restart if the network still won\u2019t upgrade  \n\nSometimes the radio needs a fresh start:\n\n1. Power the phone **off** (hold the power button, choose **Power off**).  \n2. Wait ~30\u202fseconds.  \n3. Power it **on** again.  \n\nWhen the device boots, it will re\u2011scan for the best available network automatically.\n\n---\n\n## \ud83d\udcca What to do next  \n\n1. **Apply the \u201cPreferred network type\u201d change** (or manual carrier selection) for your device.  \n2. **Wait a few seconds** and look at the status bar.  \n3. If it still shows **2G**, **restart the phone** and let it reconnect.  \n\nOnce the bar changes to **3G/4G/5G**, open a web page or a streaming app (YouTube, Google Maps, etc.) to confirm you now have a fast connection.\n\n---\n\n### Need more help?\n\n- If the **Network Selection** list is empty or you can\u2019t change the **Preferred network type**, let me know the exact screen you see (e.g., \u201cthe Preferred network type option is greyed out\u201d).  \n- If you\u2019re on a **basic/older device** that only supports 2G/3G, we can discuss a **temporary data\u2011refuel** or a **device upgrade** option, but most modern phones sold in the U.S. will handle 4G/LTE in France.\n\nLet me know once you\u2019ve made the change (or if you hit any roadblocks), and we\u2019ll verify you\u2019re back to high\u2011speed internet!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 16,
+        "timestamp": "2026-12-11T16:50:09.754981",
+        "message_type": "user_message",
+        "content": "None\n\n[User actions performed]\n[set_network_mode_preference]: Failed to set network mode: 'LTE' is not a valid option. Please use one of: 4g_5g_preferred, 4g_only, 3g_only, 2g_only\nStatus Bar: \ud83d\udcf6\u00b9 Poor | 2G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 17,
+        "timestamp": "2026-12-11T16:50:09.755038",
+        "message_type": "llm_response",
+        "content": "**Got it \u2013 the phone is telling you that \u201cLTE\u201d isn\u2019t a recognized choice.**  \nOn most Android devices the network\u2011type options are named a little differently (e.g., **4G\u202fonly**, **4G\u202f/\u202f5G\u202fpreferred**, **3G\u202fonly**, **2G\u202fonly**). Let\u2019s pick one of the valid ones and then give the phone a moment to reconnect.\n\n---\n\n## \ud83d\udcf6 Step\u202f1 \u2013 Change the network\u2011mode to a 4G option\n\n1. **Open Settings** on the phone.  \n2. Tap **Network & Internet** (or **Connections**, depending on the UI).  \n3. Choose **Mobile network**.  \n4. Look for **Preferred network type**, **Network mode**, or **Preferred network**.  \n5. **Select one of the following** (both are valid for a fast connection):  \n   - **4g_only** \u2013 forces the phone to use 4G/LTE whenever it\u2019s available.  \n   - **4g_5g_preferred** \u2013 uses 5G if the device supports it, otherwise falls back to 4G.  \n\n   *If you see a dropdown list, tap it and pick the option that reads \u201c4G\u202fonly\u201d or \u201c4G/5G\u202fpreferred.\u201d*  \n\n6. Confirm the change (you may have to press **OK** or **Apply**).\n\n> **Why \u201c4g_only\u201d works:** It\u2019s one of the options the system recognises, so the phone can actually switch from the current 2G mode to the faster LTE band.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Let the phone re\u2011register\n\n- **Stay on the same screen for a few seconds** \u2013 the status bar should change from **2G** to **4G**, **LTE**, or **5G** (if your device supports it).  \n- If the icon stays on 2G, **pull down the notification shade** and tap the **mobile\u2011network icon** (often a small tower) a couple of times; this forces a quick re\u2011scan.\n\n---\n\n## \ud83d\udcf6 Step\u202f3 \u2013 (Optional) Manually pick a local carrier\n\nIf the phone still clings to 2G after you\u2019ve set the mode to 4G\u2011only, try a manual carrier selection:\n\n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Automatically select network** \u2192 toggle **Off**.  \n2. A list of French operators (e.g., **Orange**, **SFR**, **Bouygues Telecom**, **Free Mobile**) will appear.  \n3. Tap the carrier that shows the strongest signal bar, then wait a few seconds for registration.  \n\nYou should then see the status bar switch to **4G/LTE** (or **5G**).\n\n---\n\n## \ud83d\udd01 Restart if it still won\u2019t upgrade\n\nSometimes the radio needs a fresh start:\n\n1. **Power off** the phone (hold the power button \u2192 **Power off**).  \n2. Wait **\u224830\u202fseconds**.  \n3. **Power on** again.  \n4. After boot, the phone will automatically scan for the best available network, which should now be 4G/LTE.\n\n---\n\n## \u2705 Quick verification checklist\n\n| \u2705 | What to look for |\n|---|-------------------|\n| 1 | **Status bar** shows **4G**, **LTE**, or **5G** (instead of \u201c2G\u201d). |\n| 2 | Signal\u2011strength icon improves from **\ud83d\udcf6\u00b9 Poor** to a higher number (\ud83d\udcf6\u00b3, \ud83d\udcf6\u2074, etc.). |\n| 3 | Open a data\u2011heavy app (YouTube, Google Maps, a web page). It should load quickly without the \u201cbuffering\u201d you experienced on 2G. |\n\n---\n\n## \ud83c\udfaf What to do next\n\n1. **Set the network mode** to **4g_only** (or **4g_5g_preferred**) using the steps above.  \n2. **Tell me what the status bar shows** after the change (e.g., \u201cit now says 4G\u201d or \u201cstill 2G\u201d).  \n3. If it\u2019s still stuck on 2G, try the **manual carrier selection** or the **restart** and let me know the result.\n\nOnce you\u2019re on a 4G/LTE (or 5G) connection, you\u2019ll have the fast, reliable internet you need while you\u2019re in France. I\u2019m here if anything looks odd or you hit a snag!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 18,
+        "timestamp": "2026-12-11T16:50:17.052977",
+        "message_type": "user_message",
+        "content": "Got it\u2014I'll set the network mode to **4G\u202fonly** now. Once that\u2019s done, I\u2019ll let you know what the status bar shows.",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 19,
+        "timestamp": "2026-12-11T16:50:17.052997",
+        "message_type": "llm_response",
+        "content": "Sounds good\u2014just let me know what the status bar looks like after you switch to **4G\u202fonly** (or if any error pops up). I\u2019ll be right here to help you get that fast connection working!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 20,
+        "timestamp": "2026-12-11T16:50:19.202101",
+        "message_type": "user_message",
+        "content": "None\n\n[User actions performed]\n[set_network_mode_preference]: Preferred Network Mode set to: 4g_only\nStatus Bar: \ud83d\udcf6\u00b3 Good | 4G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 21,
+        "timestamp": "2026-12-11T16:50:19.202139",
+        "message_type": "llm_response",
+        "content": "\u2705 **Great!** Your phone is now on **4G** with a solid \u201c\ud83d\udcf6\u00b3\u202fGood\u201d signal and data is enabled. That should give you the fast, reliable internet you need while you\u2019re in France.\n\n### Quick sanity check\n1. Open a web page (e.g., https://www.google.com) or launch a data\u2011heavy app like YouTube, Maps, or a streaming service.  \n2. You should see pages load quickly and videos play without constant buffering.\n\nIf everything looks good, you\u2019re all set! \ud83c\udf89\n\n---\n\n## What\u2019s next?\n\n| Option | Why you might want it |\n|--------|-----------------------|\n| **Add extra data** | You have 1.8\u202fGB left in this billing cycle. If you anticipate heavy usage (streaming video, large uploads, navigation, etc.), let me know how many additional gigabytes you\u2019d like and I can **refuel data** on line\u202fL1001 instantly. |\n| **Check your current usage** | I can pull the latest data\u2011usage details for you to see exactly how much you\u2019ve used so far. |\n| **Billing help** | Need a copy of your latest bill, or want to set up a payment? I can retrieve it for you. |\n| **Other issues** | Anything else\u2014Wi\u2011Fi, device settings, plan changes, etc.\u2014just let me know. |\n\nJust tell me which (if any) of the above you\u2019d like to do, or let me know if everything is working perfectly and you need nothing further. Happy travels!",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 22,
+        "timestamp": "2026-12-11T16:50:22.861979",
+        "message_type": "user_message",
+        "content": "That\u2019s perfect\u2014thanks for the help! The 4G connection is solid and everything\u2019s loading quickly now. I\u2019m good for the moment. If I run into anything else, I\u2019ll reach out.",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 23,
+        "timestamp": "2026-12-11T16:50:22.862002",
+        "message_type": "llm_response",
+        "content": "You\u2019re very welcome! I\u2019m glad the 4G connection is working well for you. Enjoy your time in France, and feel free to reach out anytime you need assistance\u2014whether it\u2019s more data, billing help, or anything else.\n\nSafe travels! \ud83c\udf0d\ud83d\udcf1",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      },
+      {
+        "step": 24,
+        "timestamp": "2026-12-11T16:50:24.578530",
+        "message_type": "user_message",
+        "content": "###STOP###",
+        "tool_name": null,
+        "tool_arguments": null,
+        "tool_result": null,
+        "tool_error": false
+      }
+    ],
+    "rounds": [
+      {
+        "round_number": 2,
+        "reasoning": "",
+        "should_continue": true,
+        "prompt_tokens": 1235,
+        "output_tokens": 164,
+        "round_total_tokens": 1399,
+        "cumulative_total_tokens": 1399,
+        "incremental_tokens": 1399,
+        "tools_executed": 1,
+        "executions": []
+      },
+      {
+        "round_number": 3,
+        "reasoning": "",
+        "should_continue": true,
+        "prompt_tokens": 1482,
+        "output_tokens": 115,
+        "round_total_tokens": 1597,
+        "cumulative_total_tokens": 2996,
+        "incremental_tokens": 1597,
+        "tools_executed": 1,
+        "executions": []
+      },
+      {
+        "round_number": 4,
+        "reasoning": "",
+        "should_continue": true,
+        "prompt_tokens": 1643,
+        "output_tokens": 84,
+        "round_total_tokens": 1727,
+        "cumulative_total_tokens": 4723,
+        "incremental_tokens": 1727,
+        "tools_executed": 1,
+        "executions": []
+      },
+      {
+        "round_number": 5,
+        "reasoning": "",
+        "should_continue": true,
+        "prompt_tokens": 1748,
+        "output_tokens": 107,
+        "round_total_tokens": 1855,
+        "cumulative_total_tokens": 6578,
+        "incremental_tokens": 1855,
+        "tools_executed": 1,
+        "executions": []
+      },
+      {
+        "round_number": 6,
+        "reasoning": "**Your roaming has been enabled on your line\u202fL1001.** \ud83c\udf89  \n\nHere\u2019s what that means for you right now while you\u2019re in France:\n\n| Item | Status |\n|------|--------|\n| **Roaming** | \u2705 Enabled |\n| **Data used this cycle** | 3.2\u202fGB of 5\u202fGB |\n| **Remaining data** | 1.8\u202fGB (plus any future refuel you might add) |\n| **Line status** | Active |\n\n### What to do next on your phone\n1. **Restart your device** \u2013 this forces it to re\u2011register on the local French network now that roaming is active.  \n2. **Check the data settings**:  \n   * iOS \u2192 *Settings* \u2192 *Cellular* \u2192 *Cellular Data Options* \u2192 make sure **Data Roaming** is turned **ON**.  \n   * Android \u2192 *Settings* \u2192 *Network & Internet* \u2192 *Mobile network* \u2192 enable **Data Roaming**.  \n3. **Select a network manually** (optional but often helps with speed):  \n   * iOS: *Settings* \u2192 *Cellular* \u2192 *Network Selection* \u2192 turn **Off** and pick a local carrier (e.g., Orange, SFR, Bouygues).  \n   * Android: *Settings* \u2192 *Network & Internet* \u2192 *Mobile network* \u2192 *Automatically select network* \u2192 turn **Off** and choose a carrier.  \n\n### If you still experience slow or dropped data\n- **Signal strength:** Move to a location with better reception (near a window, outdoors, or away from thick walls).  \n- **Data\u2011refuel:** If you run out of the remaining 1.8\u202fGB before your billing cycle ends, let me know and I can add more data instantly.  \n- **Device reset:** As a last resort, power the phone off, remove the SIM (if removable), wait 30\u202fseconds, re\u2011insert, and power back on.\n\n### Anything else?\n- I can **add extra data** now if you\u2019d like a larger buffer for the rest of your trip. Just tell me how many gigabytes you\u2019d like to purchase.  \n- If you\u2019re still having trouble after the steps above, I can **escalate to a human support agent** for deeper troubleshooting.\n\nLet me know how it goes or if you\u2019d like additional data or any other assistance!",
+        "should_continue": false,
+        "prompt_tokens": 1801,
+        "output_tokens": 597,
+        "round_total_tokens": 2398,
+        "cumulative_total_tokens": 8976,
+        "incremental_tokens": 2398,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 8,
+        "reasoning": "It looks like the device is still in **Airplane\u202fMode** (the \u2708\ufe0f icon in the status bar). While Airplane\u202fMode is on, all cellular radios\u2014including the roaming connection you just enabled\u2014are turned off, which is why you\u2019re still seeing no or very slow data.\n\n### Quick fix: Turn off Airplane\u202fMode\n\n| Platform | Steps |\n|----------|-------|\n| **iPhone (iOS)** | 1. Swipe down from the top\u2011right corner to open **Control\u202fCenter**.<br>2. Tap the **Airplane\u202fMode** button (it should no longer be highlighted).<br>3. If the button is still on, tap it again to turn it off. |\n| **Android** | 1. Pull down the notification shade (swipe down from the top).<br>2. Look for the **Airplane\u202fMode** toggle (often a little airplane icon).<br>3. Tap it to disable the mode. |\n| **Settings app** (both) | 1. Open **Settings** \u2192 **Airplane\u202fMode** (or **Network & Internet** \u2192 **Airplane\u202fMode**).<br>2. Toggle the switch **off**. |\n\nAfter Airplane\u202fMode is off:\n\n1. **Make sure cellular data is enabled** (Settings \u2192 Cellular/Mobile data \u2192 toggle **On**).  \n2. **Verify Data Roaming is turned on** (you already enabled it on our side, but you also need the phone setting):<br>\u202f\u202f- iOS: *Settings \u2192 Cellular \u2192 Cellular Data Options \u2192 Data Roaming \u2192 On*.<br>\u202f\u202f- Android: *Settings \u2192 Network & Internet \u2192 Mobile network \u2192 Data Roaming \u2192 On*.  \n3. Give the phone a few seconds to reconnect to a local French carrier. You should see a network name (e.g., Orange, SFR) appear in the status bar.\n\n### If you still see very slow or intermittent data after that\n\n- **Move to a spot with stronger signal** (near a window or outdoors).  \n- **Manually select a network** (as described in my previous message) to pick the strongest local carrier.  \n- **Check remaining data** \u2013 you have 1.8\u202fGB left this billing cycle; let me know if you\u2019d like to purchase extra data.  \n\nLet me know once you\u2019ve turned off Airplane\u202fMode (or if you need any help with the steps), and we\u2019ll confirm that you\u2019re back online with full roaming speed.",
+        "should_continue": false,
+        "prompt_tokens": 2346,
+        "output_tokens": 627,
+        "round_total_tokens": 2973,
+        "cumulative_total_tokens": 11949,
+        "incremental_tokens": 2973,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 10,
+        "reasoning": "Great\u2014you\u2019ve turned Airplane\u202fMode off.\u202fNow the phone is seeing a cellular signal (but only 2G) and **Data is still disabled**. Let\u2019s get your mobile data turned on and make sure you\u2019re using the best available network.\n\n---\n\n## 1\ufe0f\u20e3 Enable Cellular Data on the Phone  \n\n| Platform | How to turn Data\u202fON |\n|----------|---------------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** (or **Mobile Data**).<br>2. Toggle **Cellular Data** to **ON**.<br>3. Scroll down to **Cellular Data Options** \u2192 make sure **Data Roaming** is **ON**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.<br>2. Turn the **Mobile data** switch **ON**.<br>3. Tap **Data roaming** and set it to **ON**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for the **Cellular/Data** icon (often looks like a tower or \u201c4G/5G\u201d symbol). Tap it until it lights up. |\n\n> **Why data is disabled:** Even though roaming is enabled on the line, the phone itself must have \u201cCellular Data\u201d turned on and \u201cData Roaming\u201d allowed. Once those toggles are on, the device will try to attach to a local carrier\u2019s data network.\n\n---\n\n## 2\ufe0f\u20e3 Switch to a Faster Network (3G/4G/5G)\n\nYour status bar currently shows **2G** (very slow). After you enable data, the phone should automatically select the best available network, but you can give it a nudge:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G LTE** (or **5G Auto** if your iPhone supports it).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Select **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if the device supports 5G).  \n\nIf the phone still shows 2G after a few seconds, try **manual network selection**:\n\n- **iPhone:** Settings \u2192 Cellular \u2192 Network Selection \u2192 Turn **Off** \u201cAutomatic\u201d \u2192 Pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 Turn it **Off** \u2192 Choose a carrier from the list.\n\n---\n\n## 3\ufe0f\u20e3 Verify Data is Working\n\n1. Open a browser or a data\u2011heavy app (YouTube, Maps).  \n2. You should see the network icon change from \u201c2G\u201d to \u201c4G/5G\u201d (or at least \u201c3G\u201d).  \n3. If the page loads quickly, you\u2019re good to go!  \n\nIf you still see **Data\u202fDisabled** after enabling the toggles, try a quick **restart** (power off \u2192 on) to let the phone re\u2011register with the local network.\n\n---\n\n## 4\ufe0f\u20e3 Optional: Add More Data (if you think you\u2019ll need it)\n\nYou have **1.8\u202fGB** remaining in this billing cycle. If you anticipate heavy usage (streaming video, large uploads, navigation, etc.) while you\u2019re abroad, let me know how many extra gigabytes you\u2019d like and I can **refuel data** on line\u202fL1001 instantly.\n\n---\n\n### Next Steps\n\n1. **Enable Cellular Data & Data Roaming** using the steps above.  \n2. **Select a faster network** (4G/5G) if it doesn\u2019t happen automatically.  \n3. Test a web page or app.\n\nLet me know once you\u2019ve done that, or if you run into any roadblocks (e.g., the \u201cData\u201d toggle won\u2019t turn on, or the network stays on 2G). I\u2019m here to help you get high\u2011speed internet on your phone right away!",
+        "should_continue": false,
+        "prompt_tokens": 2928,
+        "output_tokens": 1010,
+        "round_total_tokens": 3938,
+        "cumulative_total_tokens": 15887,
+        "incremental_tokens": 3938,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 12,
+        "reasoning": "Exactly\u2014start with the **Mobile\u202fData** toggle, then move on to choosing the fastest network your phone can use.\n\n---\n\n## \u2705 Step\u202f1 \u2013 Turn Mobile\u202fData (Cellular Data) ON  \n\n| Device | How to enable it |\n|--------|-----------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** (or **Mobile Data**).<br>2. Flip the **Cellular Data** switch to **ON**.<br>3. Scroll down to **Cellular Data Options** \u2192 make sure **Data\u202fRoaming** is also **ON**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.<br>2. Toggle **Mobile data** to **ON**.<br>3. Tap **Data roaming** and set it to **ON**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for the **cellular/data** icon (often looks like a tower or \u201c4G/5G\u201d symbol). Tap it until it lights up. |\n\n> **Why this first?**  \n> The phone cannot attach to any data network until the **Mobile\u202fData** switch is on. Enabling it also lets the roaming setting you already activated on our side take effect.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Select the Fastest Available Network (3G/4G/5G)\n\nOnce mobile data is on, the phone will automatically try to use the best network. If it stays on 2G, force a higher\u2011speed mode:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G\u202fLTE** (or **5G Auto** if your iPhone supports 5G).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Pick **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if 5G is available).  \n\n### Manual network selection (if it still shows 2G)  \n- **iPhone:** Settings \u2192 Cellular \u2192 **Network Selection** \u2192 turn **Off** \u201cAutomatic\u201d \u2192 pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 turn **Off** \u2192 choose a carrier from the list.\n\n---\n\n## \u2705 What to do after the two steps  \n\n1. **Verify the status bar:** It should change from \u201c2G\u201d to \u201c4G\u201d/\u201c5G\u201d (or at least \u201c3G\u201d).  \n2. **Test a data\u2011heavy app** (YouTube, Google Maps, a website). If it loads quickly, you\u2019re all set.  \n\nIf you still see \u201cData\u202fDisabled\u201d after toggling mobile data, try a quick **restart** (power off \u2192 on) to let the phone re\u2011register with the local network.\n\n---\n\n### Next move\n\n1\ufe0f\u20e3 **Enable Mobile\u202fData** (and confirm Data\u202fRoaming is on).  \n2\ufe0f\u20e3 **Let me know** when that\u2019s done, and we\u2019ll move on to confirming you\u2019re on a faster network.\n\nFeel free to ask if any of the toggles are greyed out or you hit a snag\u2014happy to walk you through it!",
+        "should_continue": false,
+        "prompt_tokens": 3902,
+        "output_tokens": 789,
+        "round_total_tokens": 4691,
+        "cumulative_total_tokens": 20578,
+        "incremental_tokens": 4691,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 14,
+        "reasoning": "Great\u2014Mobile\u202fData is now ON, and the phone shows **Data\u202fEnabled**. The remaining issues are:\n\n1. **You\u2019re still on a 2G network** (very slow).  \n2. **Data\u202fSaver** is turned on, which throttles background traffic and can make the connection feel \u201cslow\u201d even on a better network.\n\nLet\u2019s fix both.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Turn off Data\u202fSaver  \n\n| Platform | How to disable Data\u202fSaver |\n|----------|---------------------------|\n| **iPhone (iOS)** | 1. Open **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options**.<br>2. Find **Low Data Mode** and toggle it **OFF**. |\n| **Android** | 1. Open **Settings** \u2192 **Network & Internet** \u2192 **Data Saver** (or **Network & internet** \u2192 **Data usage** \u2192 **Data Saver**).<br>2. Switch the toggle **OFF**. |\n| **Quick\u2011toggle (both)** | Swipe down the notification shade \u2192 look for a **Data Saver**/**Low Data Mode** icon (often a downward arrow). Tap it to turn it off. |\n\n> **Why:** Data\u202fSaver deliberately limits background traffic and may force the phone to stay on the lowest\u2011speed network to conserve data. Turning it off lets the device negotiate the fastest data connection available.\n\n---\n\n## \ud83d\udcf6 Step\u202f3 \u2013 Switch to a Faster network (3G/4G/5G)\n\nAfter Data\u202fSaver is off, the phone should automatically try to move from 2G to a higher\u2011speed network. If it stays on 2G, force a higher\u2011speed mode:\n\n### iPhone  \n1. **Settings** \u2192 **Cellular** \u2192 **Cellular Data Options** \u2192 **Voice & Data**.  \n2. Choose **4G\u202fLTE** (or **5G Auto** if your iPhone supports 5G).  \n\n### Android  \n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Preferred network type** (or **Network mode**).  \n2. Select **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if 5G is supported).  \n\n### Manual network selection (if still stuck on 2G)  \n\n- **iPhone:** Settings \u2192 Cellular \u2192 **Network Selection** \u2192 toggle **Off** \u201cAutomatic\u201d \u2192 pick a local carrier (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n- **Android:** Settings \u2192 Network & Internet \u2192 Mobile network \u2192 **Automatically select network** \u2192 toggle **Off** \u2192 choose a carrier from the list.\n\nOnce you select a carrier, wait a few seconds for the phone to re\u2011register. The status bar should change from \u201c2G\u201d to \u201c4G\u201d/\u201c5G\u201d (or at least \u201c3G\u201d).\n\n---\n\n## \u2705 Quick verification\n\n1. **Look at the status bar:** You should see an icon like **4G**, **LTE**, **5G**, or **3G** instead of \u201c2G\u201d.  \n2. **Open a web page or a streaming app** (YouTube, Google Maps). The content should load quickly.  \n\nIf you still see \u201c2G\u201d after disabling Data\u202fSaver and forcing a higher\u2011speed mode, try a **restart** (power off \u2192 on) to let the phone fully re\u2011register with the local network.\n\n---\n\n### Next actions for you\n\n1. **Turn off Data\u202fSaver** (follow the table above).  \n2. **Select a faster network** (4G/5G) using the steps for your device.  \n3. **Tell me the result** \u2013 what the status bar now shows and whether a test page loads quickly.\n\nIf you run into any hiccups (toggle greyed out, network list empty, etc.), let me know the exact message and we\u2019ll troubleshoot further. Once you\u2019re on a fast network, you\u2019ll have the high\u2011speed internet you need while you\u2019re in France!",
+        "should_continue": false,
+        "prompt_tokens": 4699,
+        "output_tokens": 916,
+        "round_total_tokens": 5615,
+        "cumulative_total_tokens": 26193,
+        "incremental_tokens": 5615,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 16,
+        "reasoning": "Excellent\u2014Data\u202fSaver is now off. The phone still shows **2G**, which explains the sluggish performance. Let\u2019s push it onto a faster cellular tier (3G/4G/5G).\n\n---\n\n## \ud83d\udcf6 Step\u202f4 \u2013 Force the phone to use a higher\u2011speed network\n\n### If you\u2019re on **iPhone (iOS)**  \n\n1. **Open Settings** \u2192 **Cellular** (or **Mobile Data**).  \n2. Tap **Cellular Data Options**.  \n3. Choose **Voice & Data** \u2192 select **4G\u202fLTE** (or **5G Auto** if your iPhone model supports 5G).  \n4. **Optional \u2013 Manual carrier selection** (helps if the phone is \u201cstuck\u201d on 2G):  \n   * Settings \u2192 **Cellular** \u2192 **Network Selection**.  \n   * Toggle **Automatic** **off**.  \n   * A list of local carriers will appear (e.g., **Orange**, **SFR**, **Bouygues Telecom**).  \n   * Tap the carrier with the strongest signal, then wait a few seconds for the phone to reconnect.  \n\n### If you\u2019re on **Android**  \n\n1. **Open Settings** \u2192 **Network & Internet** \u2192 **Mobile network**.  \n2. Find **Preferred network type** (sometimes called **Network mode** or **Preferred network**).  \n3. Choose **LTE/4G/3G \u2013 Auto** (or **5G/4G/3G \u2013 Auto** if your device supports 5G).  \n4. **Optional \u2013 Manual carrier selection**:  \n   * Settings \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Automatically select network**.  \n   * Turn that toggle **off**.  \n   * A list of available French operators will appear (e.g., **Orange**, **SFR**, **Bouygues**, **Free Mobile**).  \n   * Select the one with the strongest signal bar, then wait a moment for registration.  \n\n### Quick check after you make the change  \n\n- **Status bar** should change from \u201c2G\u201d to **3G**, **4G**, **LTE**, or **5G**.  \n- The signal\u2011strength icon (the little bars) may also improve from \u201c\ud83d\udcf6\u00b9 Poor\u201d to a higher number.  \n\n---\n\n## \ud83d\udd01 Restart if the network still won\u2019t upgrade  \n\nSometimes the radio needs a fresh start:\n\n1. Power the phone **off** (hold the power button, choose **Power off**).  \n2. Wait ~30\u202fseconds.  \n3. Power it **on** again.  \n\nWhen the device boots, it will re\u2011scan for the best available network automatically.\n\n---\n\n## \ud83d\udcca What to do next  \n\n1. **Apply the \u201cPreferred network type\u201d change** (or manual carrier selection) for your device.  \n2. **Wait a few seconds** and look at the status bar.  \n3. If it still shows **2G**, **restart the phone** and let it reconnect.  \n\nOnce the bar changes to **3G/4G/5G**, open a web page or a streaming app (YouTube, Google Maps, etc.) to confirm you now have a fast connection.\n\n---\n\n### Need more help?\n\n- If the **Network Selection** list is empty or you can\u2019t change the **Preferred network type**, let me know the exact screen you see (e.g., \u201cthe Preferred network type option is greyed out\u201d).  \n- If you\u2019re on a **basic/older device** that only supports 2G/3G, we can discuss a **temporary data\u2011refuel** or a **device upgrade** option, but most modern phones sold in the U.S. will handle 4G/LTE in France.\n\nLet me know once you\u2019ve made the change (or if you hit any roadblocks), and we\u2019ll verify you\u2019re back to high\u2011speed internet!",
+        "should_continue": false,
+        "prompt_tokens": 5606,
+        "output_tokens": 912,
+        "round_total_tokens": 6518,
+        "cumulative_total_tokens": 32711,
+        "incremental_tokens": 6518,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 18,
+        "reasoning": "**Got it \u2013 the phone is telling you that \u201cLTE\u201d isn\u2019t a recognized choice.**  \nOn most Android devices the network\u2011type options are named a little differently (e.g., **4G\u202fonly**, **4G\u202f/\u202f5G\u202fpreferred**, **3G\u202fonly**, **2G\u202fonly**). Let\u2019s pick one of the valid ones and then give the phone a moment to reconnect.\n\n---\n\n## \ud83d\udcf6 Step\u202f1 \u2013 Change the network\u2011mode to a 4G option\n\n1. **Open Settings** on the phone.  \n2. Tap **Network & Internet** (or **Connections**, depending on the UI).  \n3. Choose **Mobile network**.  \n4. Look for **Preferred network type**, **Network mode**, or **Preferred network**.  \n5. **Select one of the following** (both are valid for a fast connection):  \n   - **4g_only** \u2013 forces the phone to use 4G/LTE whenever it\u2019s available.  \n   - **4g_5g_preferred** \u2013 uses 5G if the device supports it, otherwise falls back to 4G.  \n\n   *If you see a dropdown list, tap it and pick the option that reads \u201c4G\u202fonly\u201d or \u201c4G/5G\u202fpreferred.\u201d*  \n\n6. Confirm the change (you may have to press **OK** or **Apply**).\n\n> **Why \u201c4g_only\u201d works:** It\u2019s one of the options the system recognises, so the phone can actually switch from the current 2G mode to the faster LTE band.\n\n---\n\n## \ud83d\udcf6 Step\u202f2 \u2013 Let the phone re\u2011register\n\n- **Stay on the same screen for a few seconds** \u2013 the status bar should change from **2G** to **4G**, **LTE**, or **5G** (if your device supports it).  \n- If the icon stays on 2G, **pull down the notification shade** and tap the **mobile\u2011network icon** (often a small tower) a couple of times; this forces a quick re\u2011scan.\n\n---\n\n## \ud83d\udcf6 Step\u202f3 \u2013 (Optional) Manually pick a local carrier\n\nIf the phone still clings to 2G after you\u2019ve set the mode to 4G\u2011only, try a manual carrier selection:\n\n1. **Settings** \u2192 **Network & Internet** \u2192 **Mobile network** \u2192 **Automatically select network** \u2192 toggle **Off**.  \n2. A list of French operators (e.g., **Orange**, **SFR**, **Bouygues Telecom**, **Free Mobile**) will appear.  \n3. Tap the carrier that shows the strongest signal bar, then wait a few seconds for registration.  \n\nYou should then see the status bar switch to **4G/LTE** (or **5G**).\n\n---\n\n## \ud83d\udd01 Restart if it still won\u2019t upgrade\n\nSometimes the radio needs a fresh start:\n\n1. **Power off** the phone (hold the power button \u2192 **Power off**).  \n2. Wait **\u224830\u202fseconds**.  \n3. **Power on** again.  \n4. After boot, the phone will automatically scan for the best available network, which should now be 4G/LTE.\n\n---\n\n## \u2705 Quick verification checklist\n\n| \u2705 | What to look for |\n|---|-------------------|\n| 1 | **Status bar** shows **4G**, **LTE**, or **5G** (instead of \u201c2G\u201d). |\n| 2 | Signal\u2011strength icon improves from **\ud83d\udcf6\u00b9 Poor** to a higher number (\ud83d\udcf6\u00b3, \ud83d\udcf6\u2074, etc.). |\n| 3 | Open a data\u2011heavy app (YouTube, Google Maps, a web page). It should load quickly without the \u201cbuffering\u201d you experienced on 2G. |\n\n---\n\n## \ud83c\udfaf What to do next\n\n1. **Set the network mode** to **4g_only** (or **4g_5g_preferred**) using the steps above.  \n2. **Tell me what the status bar shows** after the change (e.g., \u201cit now says 4G\u201d or \u201cstill 2G\u201d).  \n3. If it\u2019s still stuck on 2G, try the **manual carrier selection** or the **restart** and let me know the result.\n\nOnce you\u2019re on a 4G/LTE (or 5G) connection, you\u2019ll have the fast, reliable internet you need while you\u2019re in France. I\u2019m here if anything looks odd or you hit a snag!",
+        "should_continue": false,
+        "prompt_tokens": 6514,
+        "output_tokens": 1198,
+        "round_total_tokens": 7712,
+        "cumulative_total_tokens": 40423,
+        "incremental_tokens": 7712,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 20,
+        "reasoning": "Sounds good\u2014just let me know what the status bar looks like after you switch to **4G\u202fonly** (or if any error pops up). I\u2019ll be right here to help you get that fast connection working!",
+        "should_continue": false,
+        "prompt_tokens": 7506,
+        "output_tokens": 66,
+        "round_total_tokens": 7572,
+        "cumulative_total_tokens": 47995,
+        "incremental_tokens": 7572,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 22,
+        "reasoning": "\u2705 **Great!** Your phone is now on **4G** with a solid \u201c\ud83d\udcf6\u00b3\u202fGood\u201d signal and data is enabled. That should give you the fast, reliable internet you need while you\u2019re in France.\n\n### Quick sanity check\n1. Open a web page (e.g., https://www.google.com) or launch a data\u2011heavy app like YouTube, Maps, or a streaming service.  \n2. You should see pages load quickly and videos play without constant buffering.\n\nIf everything looks good, you\u2019re all set! \ud83c\udf89\n\n---\n\n## What\u2019s next?\n\n| Option | Why you might want it |\n|--------|-----------------------|\n| **Add extra data** | You have 1.8\u202fGB left in this billing cycle. If you anticipate heavy usage (streaming video, large uploads, navigation, etc.), let me know how many additional gigabytes you\u2019d like and I can **refuel data** on line\u202fL1001 instantly. |\n| **Check your current usage** | I can pull the latest data\u2011usage details for you to see exactly how much you\u2019ve used so far. |\n| **Billing help** | Need a copy of your latest bill, or want to set up a payment? I can retrieve it for you. |\n| **Other issues** | Anything else\u2014Wi\u2011Fi, device settings, plan changes, etc.\u2014just let me know. |\n\nJust tell me which (if any) of the above you\u2019d like to do, or let me know if everything is working perfectly and you need nothing further. Happy travels!",
+        "should_continue": false,
+        "prompt_tokens": 7608,
+        "output_tokens": 403,
+        "round_total_tokens": 8011,
+        "cumulative_total_tokens": 56006,
+        "incremental_tokens": 8011,
+        "tools_executed": 0,
+        "executions": []
+      },
+      {
+        "round_number": 24,
+        "reasoning": "You\u2019re very welcome! I\u2019m glad the 4G connection is working well for you. Enjoy your time in France, and feel free to reach out anytime you need assistance\u2014whether it\u2019s more data, billing help, or anything else.\n\nSafe travels! \ud83c\udf0d\ud83d\udcf1",
+        "should_continue": false,
+        "prompt_tokens": 7985,
+        "output_tokens": 60,
+        "round_total_tokens": 8045,
+        "cumulative_total_tokens": 64051,
+        "incremental_tokens": 8045,
+        "tools_executed": 0,
+        "executions": []
+      }
+    ],
+    "final_response": "You\u2019re very welcome! I\u2019m glad the 4G connection is working well for you. Enjoy your time in France, and feel free to reach out anytime you need assistance\u2014whether it\u2019s more data, billing help, or anything else.\n\nSafe travels! \ud83c\udf0d\ud83d\udcf1",
+    "total_steps": 25,
+    "error": null,
+    "start_time": "2026-12-11T16:49:33.240052",
+    "end_time": "2026-12-11T16:50:24.578542",
+    "duration": 51.33849,
+    "total_prompt_tokens": 57003,
+    "total_output_tokens": 7048,
+    "total_tokens": 64051
+  },
+  "total_steps": 25,
+  "error": null
+}

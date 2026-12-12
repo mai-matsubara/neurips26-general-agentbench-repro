@@ -1,0 +1,1 @@
+../../../../../vendor/tau2-bench-upstream/data/tau2/domains/telecom/main_policy.md

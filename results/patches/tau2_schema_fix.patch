@@ -1,0 +1,29 @@
+--- vendor/General-AgentBench/general_agent/source/servers/tau2_server.py	2026-12-11 15:12:01
++++ results/patched_tree/General-AgentBench/general_agent/source/servers/tau2_server.py	2026-12-11 18:04:51
+@@ -484,9 +484,26 @@
+         # Dynamically create a function with correct signature
+         # Build parameter signature
+         sig_params = []
++        # [schema-fix] expose the native tau2 JSON schema of each argument
++        # (array item types, nested objects, descriptions) instead of a bare
++        # Python type; $refs are inlined from the tool's $defs.
++        from typing import Annotated
++        from pydantic import WithJsonSchema
++        _defs = parameters.get("$defs", {})
++
++        def _inline(node):
++            if isinstance(node, dict):
++                if "$ref" in node and node["$ref"].startswith("#/$defs/"):
++                    return _inline(dict(_defs.get(node["$ref"].split("/")[-1], {})))
++                return {k: _inline(v) for k, v in node.items()}
++            if isinstance(node, list):
++                return [_inline(v) for v in node]
++            return node
++
+         for param_name, param_info in param_props.items():
+             param_type = type_mapping.get(param_info.get("type", "string"), str)
+             param_desc = param_info.get("description", "")
++            param_type = Annotated[param_type, WithJsonSchema(_inline(param_info))]
+             
+             # Create parameter
+             if param_name in required_params:

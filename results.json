@@ -1,0 +1,199 @@
+{
+  "claim_id": "2602.18998/table-2",
+  "paper": "General AgentBench (arXiv 2602.18998), Table 2: GPT-OSS-120B on Tau2-Bench",
+  "metric": "Tau2-Bench success rate (%), GPT-OSS-120B, General setting (+100 distractor tools)",
+  "reported": 26.0,
+  "measured": 23.33,
+  "tolerance": 7.6,
+  "tolerance_note": "std over our 3 runs of the General condition; the paper reports +-1.32 over 3 runs",
+  "reported_baseline": 63.0,
+  "measured_baseline": 60.0,
+  "reported_drop": 37.0,
+  "measured_drop": 36.7,
+  "verdict": "verified",
+  "verdict_reason": "Same 20 tasks x 3 runs: native tau2 harness 60.0+-10.0 vs General AgentBench with 100 distractor tools 23.3+-7.6 (paper: 63.0+-5.12 vs 26.0+-1.32); paired sign test p=0.0018. A tool-schema bug in the framework is real but does not explain the drop: after fixing it, General is still 20 vs native 50 (seed 300, n=20, McNemar p=0.031).",
+  "scope": {
+    "tasks": "20 of the 50 Tau2 tasks used by the paper (8 retail, 4 airline, 8 telecom)",
+    "runs": "3 seeds (300, 301, 302) for B_native / B_framework_d0 / G100_framework; 1 seed (300) for the fixed conditions",
+    "model": "openai/gpt-oss-120b via Hugging Face Inference Providers (auto-routed), not Bedrock/Novita",
+    "tool_pool": "245 of 301 tools (10 MCP servers needing Node/extra builds were not started)"
+  },
+  "conditions": {
+    "B_framework_d0": {
+      "mean": 23.33,
+      "std": 2.89,
+      "run_means": [
+        25.0,
+        25.0,
+        20.0
+      ],
+      "n_tasks": 20,
+      "by_domain": {
+        "retail": 33.33,
+        "airline": 41.67,
+        "telecom": 4.17
+      }
+    },
+    "B_framework_d0_fixed": {
+      "mean": 13.33,
+      "std": 23.09,
+      "run_means": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "n_tasks": 20,
+      "by_domain": {
+        "retail": 25.0,
+        "airline": 8.33,
+        "telecom": 4.17
+      }
+    },
+    "B_native": {
+      "mean": 60.0,
+      "std": 10.0,
+      "run_means": [
+        50.0,
+        60.0,
+        70.0
+      ],
+      "n_tasks": 20,
+      "by_domain": {
+        "retail": 79.17,
+        "airline": 66.67,
+        "telecom": 37.5
+      }
+    },
+    "G100_framework": {
+      "mean": 23.33,
+      "std": 7.64,
+      "run_means": [
+        15.0,
+        30.0,
+        25.0
+      ],
+      "n_tasks": 20,
+      "by_domain": {
+        "retail": 33.33,
+        "airline": 41.67,
+        "telecom": 4.17
+      }
+    },
+    "G100_framework_fixed": {
+      "mean": 6.67,
+      "std": 11.55,
+      "run_means": [
+        20.0,
+        0.0,
+        0.0
+      ],
+      "n_tasks": 20,
+      "by_domain": {
+        "retail": 12.5,
+        "airline": 8.33,
+        "telecom": 0.0
+      }
+    }
+  },
+  "schema_fix_seed300": {
+    "B_native": {
+      "all": 50.0,
+      "retail": 75.0,
+      "airline": 50.0,
+      "telecom": 25.0,
+      "cost_usd": 0.168,
+      "eval_errors": 0,
+      "mean_tool_calls": 9.1
+    },
+    "B_framework_d0": {
+      "all": 25.0,
+      "retail": 37.5,
+      "airline": 25.0,
+      "telecom": 12.5,
+      "cost_usd": 0.6271,
+      "eval_errors": 0,
+      "mean_tool_calls": 18.6
+    },
+    "G100_framework": {
+      "all": 15.0,
+      "retail": 25.0,
+      "airline": 25.0,
+      "telecom": 0.0,
+      "cost_usd": 1.2994,
+      "eval_errors": 4,
+      "mean_tool_calls": 24.5
+    },
+    "B_framework_d0_fixed": {
+      "all": 40.0,
+      "retail": 75.0,
+      "airline": 25.0,
+      "telecom": 12.5,
+      "cost_usd": 0.1488,
+      "eval_errors": 1,
+      "mean_tool_calls": 7.0
+    },
+    "G100_framework_fixed": {
+      "all": 20.0,
+      "retail": 37.5,
+      "airline": 25.0,
+      "telecom": 0.0,
+      "cost_usd": 0.5888,
+      "eval_errors": 2,
+      "mean_tool_calls": 8.7
+    }
+  },
+  "schema_fix_wilson95": {
+    "B_native": {
+      "k": 10.0,
+      "n": 20,
+      "ci": [
+        29.9,
+        70.1
+      ]
+    },
+    "B_framework_d0": {
+      "k": 5.0,
+      "n": 20,
+      "ci": [
+        11.2,
+        46.9
+      ]
+    },
+    "G100_framework": {
+      "k": 3.0,
+      "n": 20,
+      "ci": [
+        5.2,
+        36.0
+      ]
+    },
+    "B_framework_d0_fixed": {
+      "k": 8.0,
+      "n": 20,
+      "ci": [
+        21.9,
+        61.3
+      ]
+    },
+    "G100_framework_fixed": {
+      "k": 4.0,
+      "n": 20,
+      "ci": [
+        8.1,
+        41.6
+      ]
+    }
+  },
+  "official_traces_rescored": {
+    "all50_strict": 26.0,
+    "subset20": 30.0
+  },
+  "entrypoint": "run.sh",
+  "hardware": "CPU only (Apple Silicon laptop); the model is called through HF Inference Providers",
+  "runtime_min": {
+    "replay": 2,
+    "full": 150
+  },
+  "cost_usd": 6.83,
+  "n_episodes": 220
+}
