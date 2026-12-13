@@ -6,7 +6,7 @@ colorTo: yellow
 sdk: static
 app_file: space/index.html
 pinned: false
-short_description: Verified - 63.0 to 26.0 drop reproduced; schema-bug side note
+short_description: "Verified: Tau2 drop 63.0 to 26.0 reproduced (60.0 to 23.3)"
 tags:
   - neurips-2026
   - arxiv:2602.18998
