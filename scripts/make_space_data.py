@@ -155,7 +155,7 @@ data = {
                                      "official_gpt_oss_traces": "10/10", "official_gemini_traces": "0/12"},
     },
     "trajectories": trajs,
-    "links": {"repo": "#TODO-github-repo", "logs": "#TODO-logs", "trace_dataset": "#TODO-trace-dataset",
+    "links": {"repo": "https://huggingface.co/spaces/mai-kurosawa/neurips26-general-agentbench-repro/tree/main", "logs": "https://huggingface.co/spaces/mai-kurosawa/neurips26-general-agentbench-repro/tree/main/results/logs", "trace_dataset": "https://huggingface.co/datasets/mai-kurosawa/neurips26-general-agentbench-agent-trace",
               "paper": "https://arxiv.org/abs/2602.18998"},
 }
 os.makedirs(os.path.join(ROOT, "space"), exist_ok=True)

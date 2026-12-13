@@ -2,7 +2,7 @@
 
 Nothing is summarised or rewritten. Every line stays a JSON object in the original order with
 its original fields. Only these changes are made:
-  1. secrets: the local HF token (read from .env, never printed) and any hf_/sk- style key -> <SECRET>
+  1. secrets: the local HF tokens (HF_*TOKEN in .env, never printed) and any hf_/sk- style key -> <SECRET>
   2. e-mail addresses -> <EMAIL> (kept: synthetic tau2 addresses at example.com, noreply@anthropic.com)
   3. local paths and user name: home directory -> <HOME>, local user name -> <USER>
   4. names of the author's unrelated private projects/pseudonyms (from the global agent config the
@@ -27,17 +27,21 @@ HOME = os.path.expanduser("~")
 USER = os.path.basename(HOME)
 
 
-def read_env_token():
+def read_env_tokens():
     p = os.path.join(ROOT, ".env")
     if not os.path.exists(p):
-        return None
+        return []
+    out = []
     for line in open(p):
-        if line.strip().startswith("HF_TOKEN="):
-            return line.split("=", 1)[1].strip().strip('"').strip("'") or None
-    return None
+        k, _, v = line.strip().partition("=")
+        if k.startswith("HF_") and k.endswith("TOKEN"):
+            v = v.strip().strip('"').strip("'")
+            if v:
+                out.append(v)
+    return out
 
 
-TOKEN = read_env_token()
+TOKENS = read_env_tokens()
 KEY_RE = re.compile(r"\b(?:hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 KEEP_EMAIL = re.compile(r"(@example\.com$|^noreply@anthropic\.com$)", re.I)
@@ -80,9 +84,10 @@ def drop_personal_lines(s, c):
 
 def scrub_text(s, c):
     s = drop_personal_lines(s, c)
-    if TOKEN and TOKEN in s:
-        c["secret"] += s.count(TOKEN)
-        s = s.replace(TOKEN, "<SECRET>")
+    for tok in TOKENS:
+        if tok in s:
+            c["secret"] += s.count(tok)
+            s = s.replace(tok, "<SECRET>")
     s, n = KEY_RE.subn("<SECRET>", s)
     c["secret"] += n
 

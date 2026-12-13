@@ -14,7 +14,7 @@ Only keys and personal data were replaced, as listed below.
 
 | Category | Replacement | Rule |
 |---|---|---|
-| `secret` | `<SECRET>` | the local HF token (read from `.env`, never printed) and anything shaped like `hf_…`, `sk-…`, `ghp_…`, `github_pat_…` |
+| `secret` | `<SECRET>` | the local HF tokens (read from `.env`, never printed) and anything shaped like `hf_…`, `sk-…`, `ghp_…`, `github_pat_…` |
 | `email` | `<EMAIL>` | every e-mail address, except synthetic tau2 task data at `example.com` and `noreply@anthropic.com` |
 | `home_path` | `<HOME>` | the local home directory path |
 | `user_name` | `<USER>` | the local account name (and the e-mail handle) |
@@ -26,13 +26,15 @@ Only keys and personal data were replaced, as listed below.
 
 | File | Lines | secret | email | home_path | user_name | private_project_name | personal_tool_result | personal_content_line |
 |---|---|---|---|---|---|---|---|---|
-| `7fa2253f-a9ae-467f-b867-94186f4ec6b1.jsonl` | 2743 | 0 | 12 | 3137 | 411 | 466 | 0 | 22 |
+| `7fa2253f-a9ae-467f-b867-94186f4ec6b1.jsonl` | 2996 | 0 | 48 | 3404 | 418 | 493 | 0 | 29 |
 | `7fa2253f-a9ae-467f-b867-94186f4ec6b1/subagents/agent-af90858699cf92eed.jsonl` | 34 | 0 | 1 | 33 | 0 | 0 | 0 | 0 |
-| `643c63cb-3665-4318-b9c5-7c81fe0e9592.jsonl` | 769 | 0 | 0 | 519 | 49 | 54 | 6 | 21 |
-| `643c63cb-3665-4318-b9c5-7c81fe0e9592/subagents/agent-a18173188d0ce3d56.jsonl` | 25 | 0 | 0 | 23 | 0 | 0 | 0 | 0 |
+| `643c63cb-3665-4318-b9c5-7c81fe0e9592.jsonl` | 1345 | 0 | 5 | 1076 | 125 | 197 | 6 | 78 |
+| `643c63cb-3665-4318-b9c5-7c81fe0e9592/subagents/agent-a18173188d0ce3d56.jsonl` | 25 | 0 | 0 | 23 | 0 | 0 | 0 | 7 |
 | `643c63cb-3665-4318-b9c5-7c81fe0e9592/subagents/agent-a9fbfe5d064db282b.jsonl` | 37 | 0 | 0 | 34 | 0 | 0 | 0 | 0 |
 | `643c63cb-3665-4318-b9c5-7c81fe0e9592/subagents/agent-aae15590fa7f90a90.jsonl` | 39 | 0 | 1 | 38 | 0 | 0 | 0 | 0 |
 | `643c63cb-3665-4318-b9c5-7c81fe0e9592/subagents/agent-ad97803e3c35f8dd9.jsonl` | 53 | 0 | 0 | 49 | 0 | 0 | 0 | 0 |
+
+Public strings that also appeared in a personal tool result (the paper title, arXiv and hackathon URLs, the award names) were passed with `--public` so they are not redacted. The ID of the author's private planning document was replaced by `<PRIVATE_DOC_ID>`.
 
 ## Checks after scrubbing
 
