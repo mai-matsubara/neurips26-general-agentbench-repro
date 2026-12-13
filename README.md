@@ -152,6 +152,30 @@ divergent step highlighted.
 
 <!-- WRITTEN BY THE AUTHOR -->
 
+#### Motivation
+
+Does giving an AI agent access to more tools actually make it more capable? As connecting multiple MCP servers to AI agents becomes increasingly common in real-world applications, understanding the impact of tool proliferation on agent reliability is particularly relevant. I chose to reproduce this finding to explore how irrelevant tools affect an agent's ability to select appropriate actions and follow required procedures.
+
+#### Challenges and Methodological Considerations
+
+Several aspects of the original experiment required careful investigation:
+
+* Different execution environments: The Baseline condition uses the native Tau2-Bench environment, while the General condition uses the General-AgentBench framework. Therefore, the performance difference cannot be attributed exclusively to irrelevant tools.
+* Tool sampling: Unlike the other models evaluated with the full tool set, GPT-OSS-120B was evaluated with 100 randomly selected distractor tools rather than all 301 tools.
+* Tool availability: In my reproduction environment, 10 MCP servers failed to initialize, leaving 245 available tools instead of the original 301.
+* Framework bug: I discovered a tool schema serialization bug that omitted array item types and parameter descriptions. This introduced a potential confounding factor, making it difficult to isolate the impact of irrelevant tools from that of the execution framework itself. Preliminary experiments after fixing the bug suggest that the performance degradation persists, although additional runs are needed.
+
+#### Interactive Explanation
+
+The interactive explanation page is designed to help readers understand not only the quantitative results but also how individual agent failures occur.
+
+* Condition toggle: Switch between the relevant-tools-only condition and the condition with 100 irrelevant tools.
+* Performance comparison: Compare success rates using bar charts.
+* Side-by-side execution traces: Examine how the agent behaves on the same task under both conditions, with the first point of divergence highlighted in yellow.
+* Reproducibility and limitations: Review the framework bug, its potential impact, and preliminary results obtained after the fix.
+
+The goal is to make the experimental findings accessible while transparently communicating the limitations of the reproduction and distinguishing observed results from causal interpretations.
+
 ## Agent
 
 The experiments, analysis and write-up were run with Claude Code (Claude Opus 5.5). The raw
